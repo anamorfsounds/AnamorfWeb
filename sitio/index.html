@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>anamorf · instrumentos y juguetes sonoros</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-snap-type:y mandatory; background:#000; }
+  body { color:#ededf7; font:15px/1.5 system-ui, sans-serif; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; }
+  section { position:relative; z-index:1; height:100vh; height:100dvh; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 20px 11vh; user-select:none; -webkit-user-select:none; }
+  h2 { position:absolute; opacity:0; pointer-events:none; }
+  .que { max-width:34em; color:#c9c9dc; text-shadow:0 0 12px #000, 0 0 4px #000; }
+  #c2 .que { background:rgba(0,0,0,.6); border-radius:8px; padding:8px 12px; }
+  .quien { max-width:36em; background:rgba(0,0,0,.6); border-radius:8px; padding:12px 16px; }
+  .quien p + p { margin-top:8px; }
+  .borrador { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8b8b99; }
+  .acc { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+  button { font:inherit; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#ededf7; background:rgba(0,0,0,.55); border:1px solid rgba(237,237,247,.35); border-radius:4px; padding:9px 16px; cursor:pointer; }
+  button:hover, button:focus-visible { border-color:#fff; box-shadow:0 0 14px rgba(120,170,255,.5); }
+  button.main { background:#ededf7; color:#000; border-color:#ededf7; }
+  header { position:fixed; z-index:2; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 16px; flex-wrap:wrap; }
+  .tag { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8b8b99; }
+  nav { position:fixed; z-index:2; right:12px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; }
+  nav button { width:10px; height:10px; padding:0; border-radius:50%; }
+  nav button.on { background:#fff; box-shadow:0 0 10px #8cf; }
+  a.b { display:inline-block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#ededf7; background:rgba(0,0,0,.55); border:1px solid rgba(237,237,247,.35); border-radius:4px; padding:9px 16px; text-decoration:none; }
+  a.b:hover, a.b:focus-visible { border-color:#fff; box-shadow:0 0 14px rgba(120,170,255,.5); outline:none; }
+  a.b.main { background:#ededf7; color:#000; border-color:#ededf7; }
+  .est { display:block; margin-top:10px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8b8b99; }
+  footer { position:fixed; z-index:2; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; padding:8px 16px; font-size:11px; letter-spacing:.08em; }
+  footer a, #plano a { color:#8b8b99; text-decoration:none; }
+  footer a:hover, footer a:focus-visible, #plano a:hover { color:#ededf7; text-decoration:underline; }
+  #plano { position:relative; z-index:3; max-width:34em; margin:0 auto; padding:56px 20px 64px; }
+  #plano h1 { font-size:22px; margin-bottom:12px; }
+  #plano ul { list-style:none; } #plano li { margin:8px 0; } #plano a { color:#ededf7; }
+  body.sin-gl main, body.sin-gl nav, body.sin-gl header, body.sin-gl #gl { display:none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header>
+  <span class="tag" id="canal">CH 00 · anamorf</span>
+  <span class="acc" style="margin:0">
+    <button id="snd">Activar sonido</button>
+    <button id="fx">Efectos: altos</button>
+  </span>
+</header>
+<nav id="puntos" aria-label="Canales"></nav>
+<main id="canales"></main>
+<div id="plano"><h1>anamorf</h1><p>Instrumentos y juguetes sonoros.</p><ul><li><a href="catalogo.html">Catálogo de proyectos</a></li><li><a href="proyectos/drums/index.html">Anamorf Drums</a></li><li><a href="proyectos/lumen/index.html">Lumen</a></li><li><a href="proyectos/motionsound/index.html">Motionsound</a></li><li><a href="proyectos/asterismo/index.html">Asterismo</a></li><li><a href="proyectos/midicontroller/index.html">MIDI Controller Builder</a></li><li><a href="proyectos/launchpadsuite/index.html">LaunchpadSuite</a></li><li><a href="proyectos/receiver/index.html">Receiver</a></li><li><a href="ayuda/index.html">Ayuda</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></div>
+<footer><a href="ayuda/index.html">Ayuda</a><a href="privacidad.html">Privacidad</a><a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
+
+<script>
+const LOGO = ["M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z", "M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z", "M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z", "M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z", "M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z", "M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z", "M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z", "M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z", "M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z", "M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z", "M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z", "M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z", "M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z", "M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z", "M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z", "M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z", "M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z", "M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"];
+const ICONOS = [[["M0,0h108v108h-108z", "#3B2410", 1.0, null, 0.0, 1.0], ["M38,28 L55,45", "#000000", 0.0, "#F2E6D0", 3.5, 1.0], ["M70,28 L53,45", "#000000", 0.0, "#F2E6D0", 3.5, 1.0], ["M33,50 L33,68 A21,7 0 0 0 75,68 L75,50 Z", "#D9822B", 1.0, null, 0.0, 1.0], ["M33,52 L44,66 L54,52 L64,66 L75,52", "#000000", 0.0, "#8A4A12", 2.5, 1.0], ["M54,50 m-21,0 a21,7 0 1 0 42,0 a21,7 0 1 0 -42,0", "#F4C27A", 1.0, null, 0.0, 1.0]], [["M0,0h108v108h-108z", "#14132B", 1.0, null, 0.0, 1.0], ["M22,54 C30,30 38,30 46,54 S62,78 70,54 S82,38 86,46", "#000000", 0.0, {"xy": [22.0, 54.0, 86.0, 54.0], "paradas": [[0.0, "#6667AB"], [0.55, "#ADACEC"], [1.0, "#E7B7D8"]]}, 11.0, 0.12], ["M22,54 C30,30 38,30 46,54 S62,78 70,54 S82,38 86,46", "#000000", 0.0, {"xy": [22.0, 54.0, 86.0, 54.0], "paradas": [[0.0, "#6667AB"], [0.55, "#ADACEC"], [1.0, "#E7B7D8"]]}, 6.5, 0.28], ["M22,54 C30,30 38,30 46,54 S62,78 70,54 S82,38 86,46", "#000000", 0.0, {"xy": [22.0, 54.0, 86.0, 54.0], "paradas": [[0.0, "#6667AB"], [0.55, "#ADACEC"], [1.0, "#E7B7D8"]]}, 3.0, 1.0], ["M34,36 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0", "#F6F5FF", 0.25, null, 0.0, 1.0], ["M34,36 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0", "#F6F5FF", 1.0, null, 0.0, 1.0]], [["M0,0h108v108h-108z", "#2B1E4A", 1.0, null, 0.0, 1.0], ["M54,54 m-22,0 a22,22 0 1 0 44,0 a22,22 0 1 0 -44,0", "#000000", 0.0, "#B69CFF", 4.0, 1.0], ["M34,54 C38,42 44,42 47,54 S56,66 60,54 S70,42 74,54", "#000000", 0.0, "#FFFFFF", 4.0, 1.0]], [["M0,0h108v108h-108z", "#000000", 1.0, null, 0.0, 1.0], ["M54,30 L57.5,50.5 L78,54 L57.5,57.5 L54,78 L50.5,57.5 L30,54 L50.5,50.5 Z", "#FFFFFF", 1.0, null, 0.0, 1.0], ["M54,54 L74,36 M54,54 L36,72", null, 1.0, "#FFFFFF", 1.2, 0.6], ["M74,36 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0", "#FFFFFF", 1.0, null, 0.0, 1.0], ["M36,72 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0", "#FFFFFF", 1.0, null, 0.0, 1.0]], [["M0,0h108v108h-108z", "#16304A", 1.0, null, 0.0, 1.0], ["M36.0,32 h0.0 a1.5,1.5 0 0 1 1.5,1.5 v41.0 a1.5,1.5 0 0 1 -1.5,1.5 h-0.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-41.0 a1.5,1.5 0 0 1 1.5,-1.5 z", "#5C7A96", 1.0, null, 0.0, 1.0], ["M31.5,54 h9.0 a2.5,2.5 0 0 1 2.5,2.5 v3.0 a2.5,2.5 0 0 1 -2.5,2.5 h-9.0 a2.5,2.5 0 0 1 -2.5,-2.5 v-3.0 a2.5,2.5 0 0 1 2.5,-2.5 z", "#4FD1C5", 1.0, null, 0.0, 1.0], ["M50.0,32 h0.0 a1.5,1.5 0 0 1 1.5,1.5 v41.0 a1.5,1.5 0 0 1 -1.5,1.5 h-0.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-41.0 a1.5,1.5 0 0 1 1.5,-1.5 z", "#5C7A96", 1.0, null, 0.0, 1.0], ["M45.5,36 h9.0 a2.5,2.5 0 0 1 2.5,2.5 v3.0 a2.5,2.5 0 0 1 -2.5,2.5 h-9.0 a2.5,2.5 0 0 1 -2.5,-2.5 v-3.0 a2.5,2.5 0 0 1 2.5,-2.5 z", "#4FD1C5", 1.0, null, 0.0, 1.0], ["M64.0,32 h0.0 a1.5,1.5 0 0 1 1.5,1.5 v41.0 a1.5,1.5 0 0 1 -1.5,1.5 h-0.0 a1.5,1.5 0 0 1 -1.5,-1.5 v-41.0 a1.5,1.5 0 0 1 1.5,-1.5 z", "#5C7A96", 1.0, null, 0.0, 1.0], ["M59.5,46 h9.0 a2.5,2.5 0 0 1 2.5,2.5 v3.0 a2.5,2.5 0 0 1 -2.5,2.5 h-9.0 a2.5,2.5 0 0 1 -2.5,-2.5 v-3.0 a2.5,2.5 0 0 1 2.5,-2.5 z", "#4FD1C5", 1.0, null, 0.0, 1.0], ["M78,38 m-6,0 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0", "#000000", 0.0, "#F2C14E", 3.0, 1.0], ["M78,38 L78,33", "#000000", 0.0, "#F2C14E", 3.0, 1.0]], [["M0,0h108v108h-108z", "#141418", 1.0, null, 0.0, 1.0], ["M35,32 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#FF4D3D", 1.0, null, 0.0, 1.0], ["M50,32 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#3A3A46", 1.0, null, 0.0, 1.0], ["M65,32 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#FFB020", 1.0, null, 0.0, 1.0], ["M35,47 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#3A3A46", 1.0, null, 0.0, 1.0], ["M50,47 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#3DDC84", 1.0, null, 0.0, 1.0], ["M65,47 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#3A3A46", 1.0, null, 0.0, 1.0], ["M35,62 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#FFB020", 1.0, null, 0.0, 1.0], ["M50,62 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#3A3A46", 1.0, null, 0.0, 1.0], ["M65,62 h7 a3,3 0 0 1 3,3 v7 a3,3 0 0 1 -3,3 h-7 a3,3 0 0 1 -3,-3 v-7 a3,3 0 0 1 3,-3 z", "#FF4D3D", 1.0, null, 0.0, 1.0]], [["M0,0h108v108h-108z", "#1B2430", 1, null, 0, 1], ["M28,54 h8 l6,-18 l9,36 l8,-28 l6,16 l5,-6 h10", null, 0, "#C9DCF2", 4, 1]]]; // uno por canal de proyecto, desde el 1
+const FICHAS = [{"slug": "drums", "nombre": "Anamorf Drums", "frase": "Secuenciador generativo de batería. Marca el reloj para las demás apps.", "version": "0.1", "estado": "pronto", "ayuda": "proyectos/drums/ayuda-primeros-pasos.html"}, {"slug": "lumen", "nombre": "Lumen", "frase": "Sinte generativo: simulaciones, campos visuales y pedalera de efectos.", "version": "1.1", "estado": "pronto", "ayuda": "proyectos/lumen/ayuda-primeros-pasos.html"}, {"slug": "motionsound", "nombre": "Motionsound", "frase": "La cámara detecta movimiento y lo convierte en granular y MIDI.", "version": "1.1", "estado": "pronto", "ayuda": "proyectos/motionsound/ayuda-primeros-pasos.html"}, {"slug": "asterismo", "nombre": "Asterismo", "frase": "Secuenciador melódico: estrellas, líneas y cometas que suenan al pasar.", "version": "0.2", "estado": "pronto", "ayuda": "proyectos/asterismo/ayuda-primeros-pasos.html"}, {"slug": "midicontroller", "nombre": "MIDI Controller Builder", "frase": "Arma tus propias superficies MIDI, por wifi, USB o Bluetooth.", "version": "0.2.0", "estado": "pronto", "ayuda": "proyectos/midicontroller/ayuda-primeros-pasos.html"}, {"slug": "launchpadsuite", "nombre": "LaunchpadSuite", "frase": "Modos para Launchpad: secuenciador, arpegios, Life, Snake y más.", "version": "1.1", "estado": "pronto", "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"}, {"slug": "receiver", "nombre": "Receiver", "frase": "Plugin VST3 que recibe en Ableton el audio de las apps.", "version": "", "estado": "pronto", "ayuda": "proyectos/receiver/ayuda-primeros-pasos.html"}]; // {slug, nombre, frase, version, estado, ayuda}, en el orden de los canales
+// nombre, qué es, color del destello, tónica (Hz), intervalos
+const CANALES = [
+  ["anamorf","",[.31,.62,1],55,[0,3,5,7,10]],
+  ["Drums","Secuenciador generativo de batería. Marca el reloj para las demás apps.",[1,.42,.25],49,[0,2,3,7,10]],
+  ["Lumen","Sinte generativo: simulaciones, campos visuales y pedalera de efectos.",[.62,.5,1],65.41,[0,2,4,6,7,11]],
+  ["Motionsound","La cámara detecta movimiento y lo convierte en granular y MIDI.",[.25,.95,.7],58.27,[0,2,3,5,7,9,10]],
+  ["Asterismo","Secuenciador melódico: estrellas, líneas y cometas que suenan al pasar.",[1,.82,.35],73.42,[0,2,4,7,9]],
+  ["MidiController","Arma tus propias superficies MIDI, por wifi, USB o Bluetooth.",[.3,.85,1],61.74,[0,2,5,7,10]],
+  ["LaunchpadSuite","Modos para Launchpad: secuenciador, arpegios, Life, Snake y más.",[1,.35,.7],51.91,[0,1,4,5,7,8,10]],
+  ["Receiver","Plugin VST3 que recibe en Ableton el audio de las apps.",[.75,.85,.95],43.65,[0,3,7,10]],
+  ["Ver todos los proyectos","Apps, plugins y programas de PC.",[.8,.8,.9],48.99,[0,2,5,7,9]]
+];
+// nombre y frase salen de las fichas; el último canal (catálogo) no tiene ficha
+FICHAS.forEach((f,i)=>{ CANALES[i+1][0] = f.nombre; CANALES[i+1][1] = f.frase; });
+const ULTIMO = CANALES.length-1;
+
+const main = document.getElementById("canales"), puntos = document.getElementById("puntos");
+CANALES.forEach(([nom,que],i)=>{
+  const s = document.createElement("section"); s.id = "c"+i;
+  const texto = i ? `<p class="que">${que}</p>` : `<div class="que quien">
+    <p><b>anamorf</b> hace instrumentos y juguetes sonoros: apps y un plugin que generan música mientras tú la empujas con los dedos, la cámara o un controlador.</p>
+    <p>Lo hace una sola persona. Varias de las apps se conectan por wifi y comparten reloj y escalas.</p>
+    <p class="borrador">Texto borrador · baja para cambiar de canal</p></div>`;
+  const f = FICHAS[i-1];
+  const botones = i===0 ? `<a class="b main" href="#c1" data-baja="1">Ver proyectos</a>`
+    : i===ULTIMO ? `<a class="b main" href="catalogo.html">Abrir catálogo</a>`
+    : `<a class="b main" href="proyectos/${f.slug}/index.html">Ver proyecto</a><a class="b" href="${f.ayuda}">Ayuda y tutoriales</a>`;
+  const est = f ? `<span class="est">${f.estado==="beta" ? "Beta "+f.version : "Pronto"}</span>` : "";
+  s.innerHTML = `<h2>${nom}</h2>${texto}${est}<div class="acc">${botones}</div>`;
+  main.append(s);
+  const p = document.createElement("button"); p.title = nom; p.setAttribute("aria-label",nom);
+  p.onclick = ()=>s.scrollIntoView({behavior:"smooth"}); puntos.append(p);
+});
+main.addEventListener("click", e=>{
+  if (!e.target.dataset?.baja) return;
+  e.preventDefault(); document.getElementById("c1").scrollIntoView({behavior:"smooth"});
+});
+
+// ---------- estado ----------
+let canal = 0, cambio = 1, desde = performance.now(), alta = true;
+const puntero = {x:.5, y:.62, tx:.5, ty:.62, abajo:false, movido:0};
+// punto de la pantalla -> punto de la escena antes de curvarla (misma cuenta que el shader)
+function aEscena(x,y){
+  let cx=x*2-1, cy=y*2-1; const k=(1+.05*(cx*cx+cy*cy))/1.045; cx*=k; cy*=k;
+  cx*=(1+.09*(cx*cx*.5+cy*cy))/1.045;
+  return [cx*.5+.5, cy*.5+.5];
+}
+const chispas = [];
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fijarCanal(i){
+  if (i===canal && puntos.querySelector(".on")) return;
+  canal = i; desde = performance.now();
+  [...puntos.children].forEach((p,k)=>p.classList.toggle("on",k===i));
+  document.getElementById("canal").textContent = `CH 0${i} · ${CANALES[i][0]}`;
+  afinar();
+}
+addEventListener("scroll", ()=>fijarCanal(Math.max(0,Math.min(CANALES.length-1,Math.round(scrollY/innerHeight)))), {passive:true});
+
+// ---------- sonido ----------
+let ac, maestro, filtro, dron, ruido, voces=[], eco, analiza, datos, sonando=false;
+const DRON = [1,0,.2,0,.25,0,0,0,.1]; // cuánto zumbido de fondo lleva cada canal
+function armarAudio(){
+  ac = new AudioContext();
+  maestro = ac.createGain(); maestro.gain.value = 0;
+  analiza = ac.createAnalyser(); analiza.fftSize = 512; datos = new Uint8Array(analiza.fftSize);
+  const tope = ac.createDynamicsCompressor();
+  maestro.connect(tope); tope.connect(analiza); analiza.connect(ac.destination);
+  filtro = ac.createBiquadFilter(); filtro.type="lowpass"; filtro.Q.value=6; filtro.frequency.value=400;
+  dron = ac.createGain(); dron.gain.value = DRON[canal]; filtro.connect(dron); dron.connect(maestro);
+  ruido = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+  const r = ruido.getChannelData(0); for (let i=0;i<r.length;i++) r[i]=Math.random()*2-1;
+  [[1,0],[1,7],[2,-6],[3,4]].forEach(([mult,cents],i)=>{
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = i<2 ? "sawtooth" : "triangle"; o.detune.value = cents; g.gain.value = .07/(1+i*.5);
+    o.connect(g); g.connect(filtro); o.start(); voces.push([o,mult]);
+  });
+  eco = ac.createDelay(1); eco.delayTime.value=.36;
+  const vuelta = ac.createGain(); vuelta.gain.value=.45;
+  eco.connect(vuelta); vuelta.connect(eco); eco.connect(maestro);
+}
+function afinar(){
+  if (!ac) return;
+  const [,,,base,iv] = CANALES[canal];
+  dron.gain.setTargetAtTime(DRON[canal], ac.currentTime, .25);
+  voces.forEach(([o,mult],i)=>o.frequency.setTargetAtTime(base*mult*(i===3?Math.pow(2,iv[2]/12):1), ac.currentTime, .25));
+}
+document.getElementById("snd").onclick = async e=>{
+  if (!ac) armarAudio();
+  await ac.resume(); sonando = !sonando;
+  maestro.gain.setTargetAtTime(sonando?.8:0, ac.currentTime, .2);
+  e.target.textContent = sonando ? "Silenciar" : "Activar sonido";
+  afinar();
+};
+// grado de la escala del canal -> Hz
+const hz = (grado, oct=0)=>{ const [,,,base,iv] = CANALES[canal], n = iv.length;
+  return base*Math.pow(2, oct + Math.floor(grado/n) + iv[((grado%n)+n)%n]/12); };
+function envolver(fuente, vol, dur, {cuando, ataque=.004, a=maestro, cola=0}={}){
+  const g = ac.createGain(), t = cuando ?? ac.currentTime;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+ataque); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  fuente.connect(g); g.connect(a);
+  if (cola){ const e = ac.createGain(); e.gain.value = cola; g.connect(e); e.connect(eco); }
+  fuente.start(t); fuente.stop(t+dur+.05);
+}
+function tono(f, vol, dur, o={}){
+  const osc = ac.createOscillator(), t = o.cuando ?? ac.currentTime;
+  osc.type = o.tipo || "sine"; osc.frequency.setValueAtTime(o.desde || f, t);
+  if (o.desde) osc.frequency.exponentialRampToValueAtTime(f, t+(o.caida||.08));
+  if (o.corte){ const fl = ac.createBiquadFilter(); fl.type="lowpass"; fl.frequency.value=o.corte; fl.Q.value=8; fl.connect(o.a||maestro); envolver(osc, vol, dur, {...o, a:fl}); }
+  else envolver(osc, vol, dur, o);
+}
+function soplo(tipo, f, q, vol, dur, o={}){
+  const b = ac.createBufferSource(), fl = ac.createBiquadFilter();
+  b.buffer = ruido; b.loop = true; fl.type = tipo; fl.frequency.value = f; fl.Q.value = q; fl.connect(o.a||maestro);
+  envolver(b, vol, dur, {...o, a:fl});
+}
+const BATERIA = {
+  bombo: (t,v)=>tono(46, .9*v, .38, {cuando:t, desde:160, caida:.09}),
+  caja:  (t,v)=>{ soplo("bandpass",1900,.8,.55*v,.18,{cuando:t}); tono(185,.3*v,.12,{cuando:t,tipo:"triangle"}); },
+  hat:   (t,v)=>soplo("highpass",7500,1,.28*v,.05,{cuando:t}),
+  rim:   (t,v)=>tono(1750,.14*v,.04,{cuando:t,tipo:"square",corte:3500}),
+  tom:   (t,v)=>tono(98,.55*v,.3,{cuando:t,desde:210,caida:.12}),
+};
+function nota(x, y){
+  if (!sonando || canal===1 || canal===2) return; // Drums y Lumen responden a su manera
+  tono(hz(Math.floor(x*CANALES[canal][4].length*3), 2), .22*(1.1-y*.6), 1.4, {ataque:.008, cola:.8});
+}
+
+// ---------- puntero ----------
+let ultimoPaso = -1;
+function mover(e){
+  [puntero.tx, puntero.ty] = aEscena(e.clientX/innerWidth, e.clientY/innerHeight); puntero.movido = performance.now();
+  const paso = Math.floor(puntero.tx*16);
+  if (paso!==ultimoPaso){ ultimoPaso = paso; chispas.push({x:puntero.tx, y:puntero.ty, v:.6}); if (e.buttons) nota(puntero.tx,puntero.ty); }
+  if (chispas.length>40) chispas.shift();
+}
+addEventListener("pointermove", mover, {passive:true});
+addEventListener("pointerdown", e=>{
+  if (e.target.closest("button,a")) return;
+  puntero.abajo = true; mover(e); puntero.x = puntero.tx; puntero.y = puntero.ty; chispas.push({x:puntero.tx, y:puntero.ty, v:1}); nota(puntero.tx,puntero.ty);
+});
+
+["pointerup","pointercancel"].forEach(n=>addEventListener(n, ()=>puntero.abajo=false));
+addEventListener("click", e=>{
+  if (canal!==1 || e.target.closest("button,a")) return;
+  const [u,v] = aEscena(e.clientX/innerWidth, e.clientY/innerHeight);
+  tocarGrilla(u*escena.width, v*escena.height);
+});
+
+// ---------- distintivos ----------
+const capas = ICONOS.map(ic=>ic.map(([d,...r])=>[new Path2D(d),...r]));
+function icono(c, k, x, y, lado){
+  c.save(); c.translate(x-lado/2, y-lado/2); c.scale(lado/72, lado/72); c.translate(-18,-18);
+  const marco = new Path2D(); marco.roundRect(18,18,72,72,16);
+  c.save(); c.clip(marco); c.lineCap = c.lineJoin = "round";
+  capas[k].forEach(([p,f,fa,s,sw,sa])=>{
+    if (f){ c.globalAlpha=fa; c.fillStyle=f; c.fill(p); }
+    if (s){ c.globalAlpha=sa; if (s.paradas){ const g=c.createLinearGradient(...s.xy); s.paradas.forEach(q=>g.addColorStop(...q)); c.strokeStyle=g; } else c.strokeStyle=s; c.lineWidth=sw; c.stroke(p); }
+  });
+  c.restore(); c.globalAlpha=1; c.strokeStyle="rgba(237,237,247,.35)"; c.lineWidth=1.2; c.stroke(marco); c.restore();
+}
+const azar = i=>{ const v = Math.sin(i*127.1+31.7)*43758.5453; return v-Math.floor(v); };
+let vida = [], vidaPaso = -1;
+const rastro = new Float32Array(12*6);
+let ultimoGrano = 0, estrella = -1, arpPaso = -1, lpPaso = -1, rxPaso = -1;
+
+// ---------- Drums: la grilla de puntos de AnamorfDrums (ui/GridCanvas.kt) ----------
+const BPM = 112, COMPAS = 240/BPM;
+const patron = (n, f)=>Array.from({length:n},(_,i)=>f(i)?1:0);
+const PISTAS = [
+  {nom:"KICK", sub:"16·euc", voz:"bombo", p:patron(16,i=>(i*5)%16<5)},
+  {nom:"CAJA", sub:"16·est", voz:"caja",  p:patron(16,i=>i===4||i===12)},
+  {nom:"HAT",  sub:"16·den", voz:"hat",   p:patron(16,i=>i%2===0||i===11||i===15)},
+  {nom:"RIM",  sub:"12·euc", voz:"rim",   p:patron(12,i=>(i*5)%12<5)},
+  {nom:"TOM",  sub:"16·aut", voz:"tom",   p:patron(16,i=>i===7||i===10||i===14)},
+];
+PISTAS.forEach(l=>{ l.fijos = new Set(); l.k = 0; l.mute = false; });
+const zonas = []; // dónde quedó dibujado cada punto y nombre, para tocarlos
+let compasAnt = -1, pegadoAnt = 0;
+const lente = {x:0, y:0};
+function tocarGrilla(px, py){
+  let mejor = null, d = 1e9;
+  zonas.forEach(z=>{ const dd = Math.hypot(px-z.x, py-z.y); if (dd<d){ d=dd; mejor=z; } });
+  if (!mejor || d>mejor.r) return;
+  const l = PISTAS[mejor.l];
+  if (mejor.i<0){ l.mute = !l.mute; return; }
+  l.p[mejor.i] ^= 1; l.fijos.add(mejor.i);
+  if (sonando && l.p[mejor.i]) BATERIA[l.voz](ac.currentTime, 1);
+}
+function dibujarGrilla(c, x, y, w, h, t, rgb, px, py){
+  const reloj = sonando ? ac.currentTime : t, compas = Math.floor(reloj/COMPAS), fase = reloj/COMPAS - compas;
+  // audio agendado un poco por delante para que no tiemble
+  if (sonando) PISTAS.forEach(l=>{
+    const n = l.p.length, ahora = Math.floor(reloj/COMPAS*n);
+    if (l.k < ahora-1 || l.k > ahora+n) l.k = ahora;
+    for (; (l.k+.5)/n*COMPAS < reloj+.12; l.k++){
+      const cuando = (l.k+.5)/n*COMPAS, i = l.k%n;
+      if (l.p[i] && !l.mute && cuando > reloj-.03) BATERIA[l.voz](cuando, i%(n/4)===0 ? 1 : .7);
+    }
+  });
+  // generativo: cada 2 compases las pistas de color cambian un par de pasos (menos los fijados)
+  if (compas!==compasAnt){
+    compasAnt = compas;
+    if (compas%2===0) [2,3,4].forEach(k=>{ const l=PISTAS[k], i=Math.floor(Math.random()*l.p.length); if (!l.fijos.has(i)) l.p[i]^=1; });
+  }
+  const angosto = w < h*1.6, padL = w*(angosto?.19:.14), util = w-padL, fila = h/PISTAS.length;
+  const dp = Math.min(fila/30, util/400);
+  // lente anamórfica: sigue al puntero; sola deriva
+  const dentro = px>x && px<x+w && py>y && py<y+h && performance.now()-puntero.movido<2500;
+  const tx = dentro ? (px-x-padL)/util*2-1 : Math.sin(t*.28)*.3, ty = dentro ? (py-y)/h*2-1 : Math.cos(t*.21)*.25;
+  const ahora = performance.now(), e = 1-Math.exp(-Math.min(.1,(ahora-pegadoAnt)/1000)*5); pegadoAnt = ahora;
+  lente.x += (tx-lente.x)*e; lente.y += (ty-lente.y)*e;
+  const deformar = (xn, yy)=>{
+    const u = xn*2-1, v = (yy-y)/h*2-1, dx = u-lente.x, dy = v-lente.y;
+    const q = Math.min(1, Math.hypot(dx,dy*.9)/1.05), f = (1-q)*(1-q), k = .28, mx = 1+k*1.6*f, my = 1+k*.4*f;
+    const pu = Math.max(0,1-u**4), pv = Math.max(0,1-v**4);
+    const nu = u + (lente.x+dx*mx-u)*pu, nv = v + (lente.y+dy*my-v)*pv;
+    return [x+padL+(nu+1)/2*util, y+(nv+1)/2*h, 1+(Math.sqrt(mx*my)-1)*Math.min(pu,pv)];
+  };
+  const punto = (xx,yy,r,a)=>{ c.fillStyle=`rgba(241,241,238,${Math.min(1,a)})`; c.beginPath(); c.arc(xx,yy,r,0,7); c.fill(); };
+  const aro = (xx,yy,r,a)=>{ c.strokeStyle=`rgba(241,241,238,${a})`; c.lineWidth=dp*1.2; c.beginPath(); c.arc(xx,yy,r,0,7); c.stroke(); };
+  zonas.length = 0;
+  PISTAS.forEach((l,li)=>{
+    const cy = y+fila*(li+.5), n = l.p.length, tam = Math.min(fila*.36, padL*.25);
+    c.textBaseline="alphabetic"; c.textAlign="left"; c.font=`${tam}px Consolas, monospace`;
+    c.fillStyle=`rgba(241,241,238,${l.mute?.3:.95})`; c.fillText(l.nom, x, cy);
+    c.font=`${tam*.8}px Consolas, monospace`; c.fillStyle="rgba(241,241,238,.41)"; c.fillText(l.mute?"mute":l.sub, x, cy+tam);
+    zonas.push({l:li, i:-1, x:x+padL*.4, y:cy, r:padL*.45});
+    // último golpe de la pista
+    let desdeG = 9, xG = 0;
+    l.p.forEach((v,i)=>{ if (!v||l.mute) return; const d=((fase-(i+.5)/n+1)%1)*COMPAS; if (d<desdeG){ desdeG=d; xG=(i+.5)/n; } });
+    const energia = Math.exp(-desdeG*6);
+    // tejido de puntitos que ondula con los golpes
+    const cols = Math.floor(util/(9*dp));
+    for (let sr=-1;sr<=1;sr++) for (let k=0;k<cols;k++){
+      const xn=(k+.5)/cols; let d=Math.abs(xn-fase); d=Math.min(d,1-d);
+      const brillo=Math.exp(-d*d/.0006), dd=Math.abs(Math.abs(xn-xG)-(1-energia)*.45), ola=energia*Math.exp(-dd*dd/.002);
+      const [a,b] = deformar(xn, cy+sr*fila*.26 - ola*fila*.16*(sr||1));
+      punto(a, b, .85*dp, .1+.3*brillo+.5*ola);
+    }
+    const base = Math.min(fila*.2, util/16*.32), actual = Math.floor(fase*n);
+    l.p.forEach((v,i)=>{
+      const [a,b,m] = deformar((i+.5)/n, cy), pulso = v&&!l.mute ? Math.max(0,1-((fase-(i+.5)/n+1)%1)*COMPAS/.28) : 0;
+      const tiempo = i%(n/4)===0;
+      let r = v ? base*1.05*m*(1+1.1*pulso) : (tiempo?2.3:1.5)*dp*m;
+      punto(a, b, r, v ? (l.mute?.3:.95) : (tiempo?.55:.32));
+      if (pulso>0) aro(a, b, r+(1-pulso)*fila*.7, pulso*.55);
+      if (!v && i===actual) aro(a, b, r+3*dp, .6);
+      if (l.fijos.has(i)) aro(a, b, (v?r:base)+3.5*dp, .5);
+      zonas.push({l:li, i, x:a, y:b, r:Math.max(base*2, util/n*.55)});
+    });
+  });
+  c.textAlign="right"; c.font=`${Math.min(fila*.26,padL*.18)}px Consolas, monospace`; c.fillStyle="rgba(241,241,238,.45)";
+  c.fillText("beat "+(Math.floor(fase*4)+1), x+w, y-fila*.1);
+}
+
+// ---------- Lumen: el modo Deriva (design/deriva, gl/DerivaShader.kt) ----------
+const MAXB = 40;
+const dv = document.createElement("canvas"), dgl = dv.getContext("webgl");
+const uB = new Float32Array(MAXB*4), uC = new Float32Array(MAXB*4);
+let DU = null, gotas = [], dAnt = 0, ultimaSemilla = 0, ultimaNota = 0;
+const pares = new Map();
+if (dgl){
+  const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv=p*.5+.5; gl_Position=vec4(p,0,1); }`;
+  const fs = `precision mediump float; varying vec2 vUv;
+  uniform vec2 uRes; uniform int uCount; uniform vec4 uB[${MAXB}]; uniform vec4 uC[${MAXB}];
+  vec3 A=vec3(127.,119.,221.)/255., B=vec3(93.,202.,165.)/255.;
+  vec3 layer(vec3 bg, float f, vec3 csum, float psum, float aa, float bright){
+    if(f<0.02) return bg;
+    vec3 col=csum/f; float pulse=psum/f;
+    float a=smoothstep(1.-aa,1.+aa,f), inner=1.-exp(-max(f-1.,0.)*1.6);
+    vec3 body=col*(.95+.3*inner+pulse*.45)*bright;
+    vec3 halo=col*smoothstep(.18,1.,f)*(1.-a)*(.26+pulse*.4)*bright;
+    return mix(bg,body,a)+halo;
+  }
+  void main(){
+    vec2 p=vec2(vUv.x,1.-vUv.y)*uRes;
+    float f0=0.,f1=0.,f2=0.,p0=0.,p1=0.,p2=0.; vec3 c0=vec3(0.),c1=vec3(0.),c2=vec3(0.);
+    for(int i=0;i<${MAXB};i++){
+      if(i>=uCount) break;
+      vec4 b=uB[i], c=uC[i]; vec2 d=p-b.xy; float sp=length(c.zw);
+      if(sp>.001){ vec2 dir=c.zw/sp; float al=dot(d,dir), k=1.+1.05*min(sp,1.), ka=al<0.?k:1.+(k-1.)*.2;
+        d=dir*(al/ka)+(d-dir*al)*(1.+(k-1.)*.15); }
+      float r=b.z*.95, v=r*r/(dot(d,d)+1.); vec3 col=mix(A,B,c.x);
+      if(b.w<.5){ f0+=v; c0+=col*v; p0+=c.y*v; } else if(b.w<1.5){ f1+=v; c1+=col*v; p1+=c.y*v; } else { f2+=v; c2+=col*v; p2+=c.y*v; }
+    }
+    vec3 col=vec3(8.,8.,10.)/255.;
+    col=layer(col,f0,c0,p0,.39,.72); col=layer(col,f1,c1,p1,.122,.92); col=layer(col,f2,c2,p2,.04,1.);
+    gl_FragColor=vec4(col*(.9+.1*smoothstep(1.25,.35,length(vUv-.5)*1.6)),1);
+  }`;
+  const sh=(tp,src)=>{ const o=dgl.createShader(tp); dgl.shaderSource(o,src); dgl.compileShader(o); if(!dgl.getShaderParameter(o,dgl.COMPILE_STATUS)) console.error(dgl.getShaderInfoLog(o)); return o; };
+  const pr=dgl.createProgram(); dgl.attachShader(pr,sh(dgl.VERTEX_SHADER,vs)); dgl.attachShader(pr,sh(dgl.FRAGMENT_SHADER,fs)); dgl.linkProgram(pr); dgl.useProgram(pr);
+  dgl.bindBuffer(dgl.ARRAY_BUFFER,dgl.createBuffer()); dgl.bufferData(dgl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),dgl.STATIC_DRAW);
+  const ap=dgl.getAttribLocation(pr,"p"); dgl.enableVertexAttribArray(ap); dgl.vertexAttribPointer(ap,2,dgl.FLOAT,false,0,0);
+  DU = Object.fromEntries(["uRes","uCount","uB","uC"].map(n=>[n,dgl.getUniformLocation(pr,n)]));
+}
+const ESCALA_CAPA=[.55,1,1.2], VEL_CAPA=[.45,.85,1.25], VOL_CAPA=[.45,.75,1];
+function crearGota(x, y, capa, grano){
+  return {x, y, capa, grano, edad:0, r0:ESCALA_CAPA[capa]*(.75+Math.random()*.5), pulso:0, fase:Math.random()*7,
+    vx:(Math.random()-.5)*1.2, vy:(Math.random()-.5)*1.2, ivx:0, ivy:0, sx:0, sy:0, sig:1+Math.random()*5};
+}
+// una nota de la gota: el grado sale de la altura, el volumen de la capa
+function sonarGota(g, H, vol){
+  g.pulso = 1;
+  if (!sonando || performance.now()-ultimaNota<60) return;
+  ultimaNota = performance.now();
+  const f = hz(Math.round((1-g.y/H)*11), 2);
+  tono(f, vol*VOL_CAPA[g.capa], 1.5, {ataque:.02, cola:.7}); tono(f*2.01, vol*VOL_CAPA[g.capa]*.2, .7);
+}
+function dibujarDeriva(c, W, H, t){
+  if (!DU) return;
+  const w = Math.round(W*.6), h = Math.round(H*.6);
+  if (dv.width!==w || dv.height!==h){ dv.width=w; dv.height=h; gotas=[]; }
+  const k = Math.sqrt(w*h/900000), R = 38*k, ahora = performance.now();
+  const dt = Math.min(.05,(ahora-dAnt)/1000); dAnt = ahora; const cuadros = dt*60;
+  if (!gotas.length) for (let i=0;i<18;i++) gotas.push(crearGota(Math.random()*w, Math.random()*h, i<7?0:i<13?1:2, false));
+  const fx = puntero.x*w, fy = puntero.y*h;
+  // tocar deja granos quietos, como en la app
+  if (puntero.abajo && ahora-ultimaSemilla>70 && gotas.length<MAXB){
+    ultimaSemilla = ahora;
+    const g = crearGota(fx+(Math.random()-.5)*R*.6, fy+(Math.random()-.5)*R*.6, 2, true); g.r0=.45; gotas.push(g);
+    sonarGota(g, h, .09);
+  }
+  gotas = gotas.filter(g=>!g.grano || g.edad<1.1);
+  gotas.forEach(g=>{
+    g.edad += dt; g.pulso *= Math.exp(-2.2*dt);
+    const ax=g.x, ay=g.y;
+    if (!g.grano){
+      g.vx = Math.max(-1.2,Math.min(1.2, g.vx+(Math.random()-.5)*.15*cuadros));
+      g.vy = Math.max(-1.2,Math.min(1.2, g.vy+(Math.random()-.5)*.15*cuadros));
+      // la tinta del dedo las revuelve
+      const dx=g.x-fx, dy=g.y-fy, d=Math.hypot(dx,dy)||1;
+      if (ahora-puntero.movido<200 && d<160*k){ const q=(1-d/(160*k))*.5; g.ivx+=(-dy/d)*q; g.ivy+=(dx/d)*q; }
+      g.ivx*=Math.exp(-.9*dt); g.ivy*=Math.exp(-.9*dt);
+      g.x += (g.vx*VEL_CAPA[g.capa]+g.ivx)*cuadros*k; g.y += (g.vy*VEL_CAPA[g.capa]+g.ivy)*cuadros*k;
+      if (g.x<0||g.x>w){ g.vx*=-1; g.ivx*=-1; g.x=Math.max(0,Math.min(w,g.x)); }
+      if (g.y<0||g.y>h){ g.vy*=-1; g.ivy*=-1; g.y=Math.max(0,Math.min(h,g.y)); }
+      if ((g.sig-=dt)<=0){ g.sig=3+Math.random()*6; sonarGota(g, h, .07); }
+    }
+    const e=1-Math.exp(-dt/.25); if (dt>0){ g.sx+=((g.x-ax)/(cuadros||1)-g.sx)*e; g.sy+=((g.y-ay)/(cuadros||1)-g.sy)*e; }
+  });
+  // al fundirse dos gotas de la misma capa suenan las dos: un intervalo
+  for (let i=0;i<gotas.length;i++) for (let j=i+1;j<gotas.length;j++){
+    const a=gotas[i], b=gotas[j];
+    if (a.grano||b.grano||a.capa!==b.capa || Math.hypot(a.x-b.x,a.y-b.y) > .55*R*(a.r0+b.r0)*2) continue;
+    const par=i*100+j;
+    if (t-(pares.get(par)??-9)<2.5) continue;
+    pares.set(par,t); sonarGota(a,h,.08); ultimaNota=0; sonarGota(b,h,.08);
+  }
+  const orden = gotas.slice(0,MAXB);
+  orden.forEach((g,i)=>{
+    let r = R*g.r0*(1+.47*(.06*Math.sin(t*.9+g.fase)+.32*g.pulso));
+    if (g.grano) r *= Math.min(1,g.edad/.12)*Math.min(1,(1.1-g.edad)/.6);
+    uB.set([g.x,g.y,r,g.capa], i*4);
+    uC.set([Math.max(0,Math.min(1,1-g.y/h)), g.pulso, g.sx, g.sy], i*4);
+  });
+  dgl.viewport(0,0,w,h); dgl.uniform2f(DU.uRes,w,h); dgl.uniform1i(DU.uCount,orden.length);
+  dgl.uniform4fv(DU.uB,uB); dgl.uniform4fv(DU.uC,uC); dgl.drawArrays(dgl.TRIANGLE_STRIP,0,4);
+  c.drawImage(dv,0,0,W,H);
+}
+
+// Cada motivo dibuja dentro de la caja (x,y,w,h). px,py: puntero en píxeles.
+const MOTIVOS = [
+  // Drums: la grilla de la app (dibujarGrilla)
+  (...a)=>dibujarGrilla(...a),
+  // Lumen no usa caja: el modo Deriva ocupa toda la pantalla (dibujarDeriva)
+  ()=>{},
+  // Motionsound: celdas que se encienden donde hay movimiento
+  (c,x,y,w,h,t,rgb,px,py)=>{
+    const a=w/12, b=h/6, mx=x+w*(.5+.42*Math.sin(t*.9)), my=y+h*(.5+.4*Math.sin(t*1.7));
+    for (let f=0;f<6;f++) for (let i=0;i<12;i++){
+      const k=f*12+i, cx=x+i*a+a/2, cy=y+f*b+b/2;
+      const toca = Math.hypot(cx-mx,cy-my)<a*1.2 || Math.hypot(cx-px,cy-py)<a*1.2;
+      if (toca && rastro[k]<.4 && sonando && performance.now()-ultimoGrano>55){
+        ultimoGrano = performance.now();
+        const nf = hz(i+5-f, 2);
+        tono(nf, .09, .22, {ataque:.05, tipo:"triangle", cola:.6}); soplo("bandpass", nf*3, 18, .25, .16, {ataque:.04});
+      }
+      rastro[k] = toca ? 1 : rastro[k]*.93;
+      c.strokeStyle=rgb(.22); c.strokeRect(x+i*a, y+f*b, a, b);
+      if (rastro[k]>.03){ c.fillStyle=rgb(rastro[k]*.7); c.fillRect(x+i*a+2, y+f*b+2, a-4, b-4); }
+    }
+  },
+  // Asterismo: constelación recorrida por un cometa
+  (c,x,y,w,h,t,rgb,px,py)=>{
+    const e = [[.04,.7],[.18,.25],[.31,.6],[.45,.12],[.55,.75],[.68,.42],[.8,.85],[.96,.2]].map(([a,b])=>[x+a*w,y+b*h]);
+    c.strokeStyle=rgb(.4); c.beginPath(); e.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b)); c.stroke();
+    const u=(t*1.1)%(e.length-1), i=Math.floor(u), f=u-i;
+    if (i!==estrella){ estrella=i; if (sonando){ const nf=hz(Math.round((1-(e[i][1]-y)/h)*7), 2); tono(nf,.2,1.6,{cola:.9}); tono(nf*2.76,.05,.5); } }
+    e.forEach(([a,b],k)=>{
+      const brilla = Math.max(0, 1-Math.abs(u-k)*2.5), r=h*(.035+.07*brilla);
+      c.fillStyle="#fff"; c.beginPath();
+      for (let j=0;j<8;j++){ const ang=j*Math.PI/4, q=j%2?r*.35:r*(1.3+brilla); c.lineTo(a+Math.cos(ang)*q, b+Math.sin(ang)*q); }
+      c.fill();
+    });
+    for (let j=0;j<10;j++){
+      const v=Math.max(0,u-j*.035), n=Math.floor(v), g=v-n;
+      c.fillStyle=rgb(1-j/10); c.beginPath();
+      c.arc(e[n][0]+(e[n+1][0]-e[n][0])*g, e[n][1]+(e[n+1][1]-e[n][1])*g, h*.035*(1-j/12), 0, 7); c.fill();
+    }
+  },
+  // MidiController: faders y perillas
+  (c,x,y,w,h,t,rgb,px,py)=>{
+    const a=w/8, fader=[];
+    for (let i=0;i<4;i++){
+      const cx=x+a*(i+.5), v = fader[i] = Math.abs(px-cx)<a/2 ? Math.min(1,Math.max(0,1-(py-y)/h)) : .5+.4*Math.sin(t*(.7+i*.23)+i*2);
+      c.fillStyle=rgb(.25); c.fillRect(cx-2,y,4,h);
+      c.fillStyle=rgb(1); c.fillRect(cx-a*.3, y+(1-v)*(h-h*.12), a*.6, h*.12);
+    }
+    for (let i=0;i<4;i++){
+      const cx=x+w*.5+w*.5*((i%2)+.5)/2, cy=y+h*(i<2?.27:.73), r=Math.min(h*.2,a*.55);
+      const v=.5+.45*Math.sin(t*(.5+i*.31)+i), ang=Math.PI*(.75+1.5*v);
+      c.strokeStyle=rgb(.25); c.lineWidth=r*.22; c.beginPath(); c.arc(cx,cy,r,Math.PI*.75,Math.PI*2.25); c.stroke();
+      c.strokeStyle=rgb(1); c.beginPath(); c.arc(cx,cy,r,Math.PI*.75,ang); c.stroke();
+      c.beginPath(); c.moveTo(cx,cy); c.lineTo(cx+Math.cos(ang)*r*.8, cy+Math.sin(ang)*r*.8); c.stroke();
+    }
+    const paso=Math.floor(t*6);
+    if (paso!==arpPaso){
+      arpPaso=paso; const k=paso%4;
+      // fader = volumen de su voz; primera perilla = filtro
+      if (sonando) tono(hz(k*2, 2), .02+.2*fader[k], .3, {tipo:"sawtooth", corte:300+3500*(.5+.45*Math.sin(t*.5)), cola:.5});
+    }
+  },
+  // LaunchpadSuite: 8x8 corriendo el juego de la vida
+  (c,x,y,w,h,t,rgb,px,py)=>{
+    const lado=Math.min(w,h*1.15), a=lado/8, ox=x+(w-lado)/2, oy=y+(h-lado)/2;
+    const paso=Math.floor(t*6), tiempo=Math.floor(paso/4), columna=paso%8;
+    if (tiempo!==vidaPaso){
+      vidaPaso=tiempo;
+      if (vida.filter(Boolean).length<6 || tiempo%12===0) vida=Array.from({length:64},(_,i)=>azar(i+tiempo)>.62?1:0);
+      else vida=vida.map((v,i)=>{ let n=0; for (let f=-1;f<2;f++) for (let k=-1;k<2;k++) if (f||k) n+=vida[(((i>>3)+f+8)%8)*8+((i&7)+k+8)%8]; return n===3||(v&&n===2)?1:0; });
+    }
+    const gi=Math.floor((px-ox)/a), gf=Math.floor((py-oy)/a);
+    if (gi>=0&&gi<8&&gf>=0&&gf<8) vida[gf*8+gi]=1;
+    vida.forEach((v,i)=>{ const q=new Path2D(); q.roundRect(ox+(i&7)*a+a*.08, oy+(i>>3)*a+a*.08, a*.84, a*.84, a*.18); const enCol=(i&7)===columna; c.fillStyle=rgb(v?(enCol?1:.75):(enCol?.28:.13)); c.fill(q); if (v&&enCol){ c.fillStyle="rgba(255,255,255,.7)"; c.fill(q); } });
+    if (paso!==lpPaso){
+      lpPaso=paso; let n=0;
+      if (sonando) for (let f=7;f>=0&&n<3;f--) if (vida[f*8+columna]){ n++; tono(hz(7-f, 2), .11, .22, {tipo:"square", corte:2200, cola:.5}); }
+    }
+  },
+  // Receiver: osciloscopio (con sonido activo muestra la señal real)
+  (c,x,y,w,h,t,rgb,px,py)=>{
+    const paso=Math.floor(t*4);
+    if (paso!==rxPaso){
+      rxPaso=paso;
+      if (sonando){
+        if (paso%8===0) BATERIA.bombo(ac.currentTime,.8);
+        if (paso%8===4) BATERIA.hat(ac.currentTime,1);
+        if (paso%2===0) tono(hz([0,0,2,1][(paso>>3)%4], 1), .2, .4, {tipo:"sawtooth", corte:700});
+        if (paso%16===0) [0,1,2,3].forEach(g=>tono(hz(g,3), .05, 3.5, {ataque:.6, tipo:"triangle"}));
+      }
+    }
+    c.strokeStyle=rgb(.3); c.strokeRect(x,y,w,h);
+    c.beginPath(); c.strokeStyle=rgb(1); c.lineWidth=2.5;
+    for (let i=0;i<=160;i++){
+      const u=i/160, v = sonando ? (datos[Math.floor(u*(datos.length-1))]-128)/128*2.5
+        : Math.sin(u*31+t*5)*.55*Math.sin(u*Math.PI)+Math.sin(u*83-t*9)*.2*Math.sin(u*7+t);
+      const yy=y+h/2+Math.max(-1,Math.min(1,v))*h*.42;
+      i?c.lineTo(x+u*w,yy):c.moveTo(x,yy);
+    }
+    c.stroke();
+    c.fillStyle=rgb(.9); c.font=`600 ${h*.11}px Rajdhani, "Bahnschrift", system-ui`; c.textBaseline="top";
+    c.textAlign="left"; c.fillText("TABLET", x+h*.06, y+h*.05); c.textAlign="right"; c.fillText("→ ABLETON", x+w-h*.06, y+h*.05);
+  },
+  // Ver todos: los íconos de los proyectos en mosaico
+  (c,x,y,w,h,t)=>{
+    const n = capas.length, lado = Math.min(h*.4, w/(Math.ceil(n/2)*1.3));
+    capas.forEach((_,k)=>{
+      const fila = k%2, col = Math.floor(k/2), cols = Math.ceil(n/2);
+      icono(c, k, x+w/2+(col-(cols-1)/2)*lado*1.3+(fila?lado*.3:0), y+h/2+(fila-.5)*lado*1.25+Math.sin(t*1.3+k)*lado*.05, lado);
+    });
+  }
+];
+
+// ---------- escena 2D ----------
+const cv = document.getElementById("gl");
+const escena = document.createElement("canvas"), suave = document.createElement("canvas"), raya = document.createElement("canvas");
+const trazos = LOGO.map(d=>new Path2D(d));
+function medir(){
+  const k = Math.min(devicePixelRatio||1, alta?1.5:1) * (alta?1:.66);
+  let w = innerWidth*k, h = innerHeight*k;
+  const tope = (alta?1600:900)/Math.max(w,h); if (tope<1){ w*=tope; h*=tope; }
+  cv.width = escena.width = Math.round(w); cv.height = escena.height = Math.round(h);
+  suave.width = Math.max(8,w>>3); suave.height = Math.max(8,h>>3);
+  raya.width = Math.max(8,w>>5); raya.height = Math.max(8,h>>1);
+}
+addEventListener("resize", medir); medir();
+document.getElementById("fx").onclick = e=>{ alta=!alta; e.target.textContent = "Efectos: "+(alta?"altos":"livianos"); medir(); };
+
+function dibujar(t, nivel){
+  const c = escena.getContext("2d"), W = escena.width, H = escena.height;
+  const col = CANALES[canal][2].map(v=>Math.round(v*255)), rgb = a=>`rgba(${col},${a})`;
+  c.fillStyle="#000"; c.fillRect(0,0,W,H);
+  if (canal===2) dibujarDeriva(c, W, H, t);
+  // horizonte de ondas: una línea por grado de la escala
+  const iv = CANALES[canal][4];
+  c.lineWidth = Math.max(1,H/700);
+  if (canal!==1 && canal!==2) iv.forEach((n,i)=>{
+    c.beginPath(); c.strokeStyle = rgb(.13+.1*nivel);
+    for (let x=0;x<=W;x+=W/80){
+      const u = x/W, cerca = Math.exp(-Math.pow((u-puntero.x)*5,2));
+      const y = H*(.18+.62*(i+.5)/iv.length) + Math.sin(u*(6+n)+t*(.4+i*.07))*H*(.006+.03*cerca+.03*nivel);
+      x ? c.lineTo(x,y) : c.moveTo(x,y);
+    }
+    c.stroke();
+  });
+  // título del canal
+  c.save(); c.translate(W/2, H*(canal?.34:.24));
+  c.fillStyle="#ededf7"; c.shadowColor=rgb(1); c.shadowBlur=H/50*(1+nivel*2);
+  if (canal===0){
+    const s = Math.min(W*.8/602, H*.22/100);
+    c.scale(s,s); c.translate(-321,-70); trazos.forEach(p=>c.fill(p,"evenodd"));
+  } else {
+    const nom = CANALES[canal][0].toUpperCase();
+    c.textAlign="center"; c.textBaseline="middle";
+    c.font = `600 100px Rajdhani, "Bahnschrift", system-ui`;
+    const px = Math.min(H*.13, 100*W*.8/c.measureText(nom).width);
+    c.font = `600 ${px}px Rajdhani, "Bahnschrift", system-ui`;
+    c.fillText(nom,0,0);
+  }
+  c.restore();
+  // distintivo de la app: ícono + motivo; en el canal 0, todos los íconos juntos
+  c.lineWidth = Math.max(1,H/700);
+  if (canal===0){
+    const n = capas.length, lado = Math.min(H*.09, W*.86/(n*1.25));
+    capas.forEach((_,k)=>icono(c, k, W/2+(k-(n-1)/2)*lado*1.25, H*.43+Math.sin(t*1.3+k*.8)*lado*.12, lado));
+  } else {
+    if (canal!==ULTIMO) icono(c, canal-1, W/2, H*.19, Math.min(H*.13, W*.26));
+    const grilla = canal===1;
+    const w = grilla ? Math.min(W*.86, H*1.15) : Math.min(W*.82, H*.8), h = H*(grilla?.33:.22);
+    c.save(); MOTIVOS[canal-1](c, (W-w)/2, H*(grilla?.41:.46), w, h, t, rgb, puntero.x*W, puntero.y*H); c.restore();
+  }
+  // luz del puntero y chispas
+  const luz = (x,y,r,a)=>{ const g=c.createRadialGradient(x*W,y*H,0,x*W,y*H,r); g.addColorStop(0,`rgba(255,255,255,${a})`); g.addColorStop(.3,rgb(a*.7)); g.addColorStop(1,rgb(0)); c.fillStyle=g; c.fillRect(x*W-r,y*H-r,r*2,r*2); };
+  c.globalCompositeOperation="lighter";
+  const tenue = canal===1||canal===2 ? .45 : 1; // que no tape la grilla ni las gotas
+  luz(puntero.x, puntero.y, Math.min(W,H)*.08*(1+nivel)*tenue, .85*tenue);
+  chispas.forEach(k=>{ luz(k.x,k.y,Math.min(W,H)*.04*k.v,k.v); k.v*=.93; });
+  while (chispas.length && chispas[0].v<.05) chispas.shift();
+  c.globalCompositeOperation="source-over";
+  suave.getContext("2d").drawImage(escena,0,0,suave.width,suave.height);
+  raya.getContext("2d").drawImage(escena,0,0,raya.width,raya.height);
+}
+
+// ---------- lente + CRT (recortado de marca/crt_logo.html) ----------
+const gl = cv.getContext("webgl");
+const VS = `attribute vec2 p; varying vec2 uv; void main(){ uv=p*.5+.5; uv.y=1.-uv.y; gl_Position=vec4(p,0,1); }`;
+const FS = `precision mediump float; varying vec2 uv;
+uniform sampler2D tex, bl, sk; uniform vec2 res; uniform vec3 skCol; uniform float t, tear, nivel, limpio;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+void main(){
+  vec2 c=uv*2.-1.;
+  c*=1.+.05*dot(c,c); c/=1.045;
+  c.x*=(1.+.09*(c.x*c.x*.5+c.y*c.y))/1.045;
+  vec2 u=c*.5+.5;
+  if(u.x<0.||u.x>1.||u.y<0.||u.y>1.){ gl_FragColor=vec4(0,0,0,1); return; }
+  float band=floor(u.y*40.), tt=floor(t*12.);
+  if(hash(vec2(band,tt+3.))>1.-tear*.6) u.x+=(hash(vec2(band*1.7,tt))-.5)*tear*.18;
+  vec2 off=vec2(.0035*(1.-limpio*.7)+.012*tear,0.)*(.4+length(c));
+  vec3 col=vec3(texture2D(tex,u+off).r, texture2D(tex,u).g, texture2D(tex,u-off).b);
+  col+=texture2D(bl,u).rgb*(.6-.35*limpio);
+  float s=0., ws=0.;
+  for(int i=-20;i<=20;i++){ float fi=float(i)/20., w=exp(-abs(fi)*4.);
+    vec3 q=texture2D(sk,u+vec2(fi*.45,0.)).rgb; s+=w*max(max(q.r,max(q.g,q.b))-.28,0.); ws+=w; }
+  col+=skCol*(s/ws)*(2.6+nivel*3.)*(1.-limpio*.8);
+  float lineas=min(res.y/3.,300.);
+  col*=.72+.28*(.5+.5*sin(u.y*lineas*6.2831853));
+  float y=fract(u.y*.5-t*.08); col*=1.+.09*smoothstep(0.,.08,y)*smoothstep(.16,.08,y);
+  col+=(hash(u*res+fract(t)*91.)-.5)*.05;
+  col*=1.-.32*pow(dot(c,c)*.5,1.2);
+  gl_FragColor=vec4(col,1);
+}`;
+let U, TEX;
+if (!gl){ document.body.classList.add("sin-gl"); document.getElementById("plano").hidden = false; }
+else { document.getElementById("plano").hidden = true; }
+if (gl){
+  const sh=(tp,src)=>{ const o=gl.createShader(tp); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+  U = n=>gl.getUniformLocation(prog,n);
+  TEX=[0,1,2].map(i=>{ const tx=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,tx);
+    [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b)); return tx; });
+  gl.uniform1i(U("tex"),0); gl.uniform1i(U("bl"),1); gl.uniform1i(U("sk"),2);
+}
+
+function cuadro(ms){
+  const t = quieto ? 0 : ms/1000;
+  puntero.x += (puntero.tx-puntero.x)*.14; puntero.y += (puntero.ty-puntero.y)*.14;
+  let nivel = 0;
+  if (sonando){
+    analiza.getByteTimeDomainData(datos);
+    let s=0; for (const v of datos) s+=((v-128)/128)**2;
+    nivel = Math.min(1, Math.sqrt(s/datos.length)*4);
+    filtro.frequency.setTargetAtTime(150*Math.pow(18,puntero.x), ac.currentTime, .06);
+    filtro.Q.setTargetAtTime(2+12*(1-puntero.y), ac.currentTime, .06);
+  }
+  dibujar(t, nivel);
+  cambio = Math.exp(-(performance.now()-desde)/140); // por tiempo, no por cuadros
+  if (gl){
+    gl.viewport(0,0,cv.width,cv.height);
+    [escena,suave,raya].forEach((src,i)=>{ gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,TEX[i]); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src); });
+    gl.uniform2f(U("res"),cv.width,cv.height); gl.uniform3fv(U("skCol"),CANALES[canal][2]);
+    gl.uniform1f(U("t"),t); gl.uniform1f(U("tear"),quieto?0:cambio); gl.uniform1f(U("nivel"),nivel); gl.uniform1f(U("limpio"), canal===1?1:canal===2?.6:0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  requestAnimationFrame(cuadro);
+}
+fijarCanal(Math.round(scrollY/innerHeight));
+requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>
