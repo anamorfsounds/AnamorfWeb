@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "apps": [
+  {
+   "id": "drums",
+   "paquete": "com.anamorf.drums",
+   "nombre": "Anamorf Drums",
+   "descripcion": "Secuenciador generativo de baterías que explora distintos estilos y patrones rítmicos, desde techno y breakbeat hasta ritmos latinoamericanos. Carga tus propios samples y experimenta con nuevas combinaciones.",
+   "color": "#EDEDED",
+   "version": "0.1",
+   "pagina": "proyectos/drums/index.html",
+   "mb": 84,
+   "ayuda": "proyectos/drums/ayuda-primeros-pasos.html"
+  },
+  {
+   "id": "lumen",
+   "paquete": "com.anamorf.lumen",
+   "nombre": "Lumen",
+   "descripcion": "Un sintetizador experimental que transforma simulaciones y campos visuales en experiencias sonoras. Incluye 12 modos (y creciendo) de generación independientes y una pedalera de efectos para moldear el sonido en tiempo real.",
+   "color": "#9E80FF",
+   "version": "1.1",
+   "pagina": "proyectos/lumen/index.html",
+   "mb": 73,
+   "ayuda": "proyectos/lumen/ayuda-primeros-pasos.html"
+  },
+  {
+   "id": "motionsound",
+   "paquete": "com.anamorf.motionsound",
+   "nombre": "Motionsound",
+   "descripcion": "Una herramienta de exploración audiovisual que convierte el movimiento capturado por tu cámara en sonido. Graba, procesa y experimenta en tiempo real, o importa videos para descubrir nuevas posibilidades sonoras.",
+   "color": "#6B6BAD",
+   "version": "1.1",
+   "pagina": "proyectos/motionsound/index.html",
+   "mb": 66,
+   "ayuda": "proyectos/motionsound/ayuda-primeros-pasos.html"
+  },
+  {
+   "id": "asterismo",
+   "paquete": "com.anamorf.asterismo",
+   "nombre": "Asterismo",
+   "descripcion": "Secuenciador melódico: estrellas, líneas y cometas que suenan al pasar.",
+   "color": "#FFD159",
+   "version": "0.2",
+   "pagina": "proyectos/asterismo/index.html",
+   "mb": 13,
+   "ayuda": "proyectos/asterismo/ayuda-primeros-pasos.html"
+  },
+  {
+   "id": "midicontroller",
+   "paquete": "com.anamorf.midibuilder",
+   "nombre": "MIDI Controller Builder",
+   "descripcion": "Diseña y construye tus propias superficies de control MIDI. Conecta tus controladores mediante USB, WiFi o Bluetooth y controla parámetros, efectos y visuales de las aplicaciones Anvmorf, DAWs y cualquier software o dispositivo compatible con MIDI.",
+   "color": "#4DD9FF",
+   "version": "0.2.0",
+   "pagina": "proyectos/midicontroller/index.html",
+   "mb": 11,
+   "ayuda": "proyectos/midicontroller/ayuda-primeros-pasos.html"
+  },
+  {
+   "id": "launchpadsuite",
+   "paquete": "com.anamorf.pads",
+   "nombre": "LaunchpadSuite",
+   "descripcion": "Entorno de interpretación y experimentación MIDI inspirado en las posibilidades de los controladores Novation Launchpad modernos. Incluye modos de escalas, secuenciadores, generadores de acordes, armonizadores y más. Funciona de manera independiente o conectado a controladores Launchpad MK1 y S.",
+   "color": "#FF59B3",
+   "version": "1.1",
+   "pagina": "proyectos/launchpadsuite/index.html",
+   "mb": 19,
+   "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"
+  }
+ ]
+}
