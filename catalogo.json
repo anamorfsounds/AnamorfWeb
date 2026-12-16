@@ -38,7 +38,7 @@
    "id": "asterismo",
    "paquete": "com.anamorf.asterismo",
    "nombre": "Asterismo",
-   "descripcion": "Secuenciador melódico: estrellas, líneas y cometas que suenan al pasar.",
+   "descripcion": "Secuenciador melódico basado en nodos. Es el mas nuevo de la familia, muchas actualizaciones por delante.",
    "color": "#FFD159",
    "version": "0.2",
    "pagina": "proyectos/asterismo/index.html",
@@ -66,6 +66,72 @@
    "pagina": "proyectos/launchpadsuite/index.html",
    "mb": 19,
    "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"
+  }
+ ],
+ "packs": [
+  {
+   "id": "cuerdas",
+   "nombre": "Cuerdas",
+   "version": 1,
+   "mb": 34.5,
+   "apps": [
+    "com.anamorf.lumen",
+    "com.anamorf.motionsound"
+   ],
+   "licencia": "VSCO 2 CE / VCSL (CC0)",
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/cuerdas.zip",
+   "sha256": "d4122e7c4f857836159d602d93a64b9500db4d105c8a402be96dee37baab87df"
+  },
+  {
+   "id": "maderas",
+   "nombre": "Vientos madera",
+   "version": 1,
+   "mb": 17.6,
+   "apps": [
+    "com.anamorf.lumen",
+    "com.anamorf.motionsound"
+   ],
+   "licencia": "VSCO 2 CE / VCSL (CC0) + Univ. of Iowa (saxos alto y soprano)",
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/maderas.zip",
+   "sha256": "ea1ef0fd984449b6451e4c1af0898d1c5d7bf1c1bb8efb687043ae9bbc395cef"
+  },
+  {
+   "id": "bronces",
+   "nombre": "Bronces",
+   "version": 1,
+   "mb": 12.2,
+   "apps": [
+    "com.anamorf.lumen",
+    "com.anamorf.motionsound"
+   ],
+   "licencia": "VSCO 2 CE / VCSL (CC0)",
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/bronces.zip",
+   "sha256": "0fa4a80c486907d26d5f582fe98db5c626d27e7ff5e2d321143f8b939ee570b0"
+  },
+  {
+   "id": "teclas",
+   "nombre": "Teclas y percusión",
+   "version": 1,
+   "mb": 21.4,
+   "apps": [
+    "com.anamorf.lumen",
+    "com.anamorf.motionsound"
+   ],
+   "licencia": "VSCO 2 CE / VCSL (CC0)",
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/teclas.zip",
+   "sha256": "b519b495549f9eef5fdcc6a65bf291b7d041b2b750c4e6213eaae7ecd074002b"
+  },
+  {
+   "id": "bateria",
+   "nombre": "Batería de fábrica",
+   "version": 1,
+   "mb": 69.1,
+   "apps": [
+    "com.anamorf.drums"
+   ],
+   "licencia": "CC0",
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/bateria.zip",
+   "sha256": "3c38225a8acc5fbd434b75c1f96f254b573b2d69db473242bfbe85f17b5b22d1"
   }
  ]
 }
