@@ -8,8 +8,9 @@
    "descripcion": "Secuenciador generativo de baterías que explora distintos estilos y patrones rítmicos, desde techno y breakbeat hasta ritmos latinoamericanos. Carga tus propios samples y experimenta con nuevas combinaciones.",
    "color": "#EDEDED",
    "version": "0.1",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/AnamorfDrums.apk",
    "pagina": "proyectos/drums/index.html",
-   "mb": 84,
+   "mb": 36,
    "ayuda": "proyectos/drums/ayuda-primeros-pasos.html"
   },
   {
@@ -19,8 +20,9 @@
    "descripcion": "Un sintetizador experimental que transforma simulaciones y campos visuales en experiencias sonoras. Incluye 12 modos (y creciendo) de generación independientes y una pedalera de efectos para moldear el sonido en tiempo real.",
    "color": "#9E80FF",
    "version": "1.1",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/Lumen.apk",
    "pagina": "proyectos/lumen/index.html",
-   "mb": 73,
+   "mb": 30,
    "ayuda": "proyectos/lumen/ayuda-primeros-pasos.html"
   },
   {
@@ -30,8 +32,9 @@
    "descripcion": "Una herramienta de exploración audiovisual que convierte el movimiento capturado por tu cámara en sonido. Graba, procesa y experimenta en tiempo real, o importa videos para descubrir nuevas posibilidades sonoras.",
    "color": "#6B6BAD",
    "version": "1.1",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/Motionsound.apk",
    "pagina": "proyectos/motionsound/index.html",
-   "mb": 66,
+   "mb": 22,
    "ayuda": "proyectos/motionsound/ayuda-primeros-pasos.html"
   },
   {
@@ -41,8 +44,9 @@
    "descripcion": "Secuenciador melódico basado en nodos. Es el mas nuevo de la familia, muchas actualizaciones por delante.",
    "color": "#FFD159",
    "version": "0.2",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/Asterismo.apk",
    "pagina": "proyectos/asterismo/index.html",
-   "mb": 13,
+   "mb": 11,
    "ayuda": "proyectos/asterismo/ayuda-primeros-pasos.html"
   },
   {
@@ -52,8 +56,9 @@
    "descripcion": "Diseña y construye tus propias superficies de control MIDI. Conecta tus controladores mediante USB, WiFi o Bluetooth y controla parámetros, efectos y visuales de las aplicaciones Anvmorf, DAWs y cualquier software o dispositivo compatible con MIDI.",
    "color": "#4DD9FF",
    "version": "0.2.0",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/MidiControllerBuilder.apk",
    "pagina": "proyectos/midicontroller/index.html",
-   "mb": 11,
+   "mb": 7,
    "ayuda": "proyectos/midicontroller/ayuda-primeros-pasos.html"
   },
   {
@@ -63,8 +68,9 @@
    "descripcion": "Entorno de interpretación y experimentación MIDI inspirado en las posibilidades de los controladores Novation Launchpad modernos. Incluye modos de escalas, secuenciadores, generadores de acordes, armonizadores y más. Funciona de manera independiente o conectado a controladores Launchpad MK1 y S.",
    "color": "#FF59B3",
    "version": "1.1",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/LaunchpadSuite.apk",
    "pagina": "proyectos/launchpadsuite/index.html",
-   "mb": 19,
+   "mb": 14,
    "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"
   }
  ],
