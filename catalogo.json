@@ -32,10 +32,11 @@
    "nombre": "Motionsound",
    "descripcion": "Una herramienta de exploración audiovisual que convierte el movimiento capturado por tu cámara en sonido. Graba, procesa y experimenta en tiempo real, o importa videos para descubrir nuevas posibilidades sonoras.",
    "color": "#6B6BAD",
-   "version": "1.1",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/Motionsound.apk",
+   "version": "1.2",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/motionsound-v1.2/Motionsound.apk",
+   "cambios": "Guía y recorrido nuevos con imágenes | Compatible con los sonidos v2",
    "pagina": "proyectos/motionsound/index.html",
-   "mb": 22,
+   "mb": 25,
    "ayuda": "proyectos/motionsound/ayuda-primeros-pasos.html"
   },
   {
