@@ -78,66 +78,66 @@
   {
    "id": "cuerdas",
    "nombre": "Cuerdas",
-   "version": 1,
-   "mb": 34.5,
+   "version": 2,
+   "mb": 37.8,
    "apps": [
     "com.anamorf.lumen",
     "com.anamorf.motionsound"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
-   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/cuerdas.zip",
-   "sha256": "d4122e7c4f857836159d602d93a64b9500db4d105c8a402be96dee37baab87df"
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/cuerdas.zip",
+   "sha256": "8899740fee77b83c291c08cc4d5f8621c4d22193559fc53fba2f276e5d762d71"
   },
   {
    "id": "maderas",
    "nombre": "Vientos madera",
-   "version": 1,
-   "mb": 17.6,
+   "version": 2,
+   "mb": 29.8,
    "apps": [
     "com.anamorf.lumen",
     "com.anamorf.motionsound"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0) + Univ. of Iowa (saxos alto y soprano)",
-   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/maderas.zip",
-   "sha256": "ea1ef0fd984449b6451e4c1af0898d1c5d7bf1c1bb8efb687043ae9bbc395cef"
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/maderas.zip",
+   "sha256": "88da16b1eeec749d353e33387d3cfd603f5754174c5a8b0d19fef90f9b042e12"
   },
   {
    "id": "bronces",
    "nombre": "Bronces",
-   "version": 1,
-   "mb": 12.2,
+   "version": 2,
+   "mb": 12.3,
    "apps": [
     "com.anamorf.lumen",
     "com.anamorf.motionsound"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
-   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/bronces.zip",
-   "sha256": "0fa4a80c486907d26d5f582fe98db5c626d27e7ff5e2d321143f8b939ee570b0"
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/bronces.zip",
+   "sha256": "876873fe1185ce60f3f9df51fcda0fb5464e5c676bdb4cc31d5b3caec1db1723"
   },
   {
    "id": "teclas",
    "nombre": "Teclas y percusión",
-   "version": 1,
-   "mb": 21.4,
+   "version": 2,
+   "mb": 26.6,
    "apps": [
     "com.anamorf.lumen",
     "com.anamorf.motionsound"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
-   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/teclas.zip",
-   "sha256": "b519b495549f9eef5fdcc6a65bf291b7d041b2b750c4e6213eaae7ecd074002b"
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/teclas.zip",
+   "sha256": "b2a3d169230681067702e08e2e9802da26af31f4397fb74d7105097105c1c659"
   },
   {
    "id": "bateria",
    "nombre": "Batería de fábrica",
-   "version": 1,
+   "version": 2,
    "mb": 69.1,
    "apps": [
     "com.anamorf.drums"
    ],
    "licencia": "CC0",
-   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v1/bateria.zip",
-   "sha256": "3c38225a8acc5fbd434b75c1f96f254b573b2d69db473242bfbe85f17b5b22d1"
+   "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/bateria.zip",
+   "sha256": "b13b993da2c1a4c0b37160b83882a36783f2159a89eca54fbde78fb45114dcb9"
   }
  ]
 }
