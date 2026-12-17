@@ -59,10 +59,11 @@
    "nombre": "MIDI Controller Builder",
    "descripcion": "Diseña y construye tus propias superficies de control MIDI. Conecta tus controladores mediante USB, WiFi o Bluetooth y controla parámetros, efectos y visuales de las aplicaciones Anvmorf, DAWs y cualquier software o dispositivo compatible con MIDI.",
    "color": "#4DD9FF",
-   "version": "0.2.0",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/beta-1/MidiControllerBuilder.apk",
+   "version": "0.3.0",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/midicontroller-v0.3.0/MidiControllerBuilder.apk",
+   "cambios": "Tour de bienvenida y ayuda con imágenes",
    "pagina": "proyectos/midicontroller/index.html",
-   "mb": 7,
+   "mb": 8,
    "ayuda": "proyectos/midicontroller/ayuda-primeros-pasos.html"
   },
   {
