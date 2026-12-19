@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primeros pasos · Asterismo · anamorf</title>
+<title>Guía de Asterismo · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía de Asterismo · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b10}
@@ -12,7 +19,8 @@ a{color:var(--acento,#8cb4ff)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 header.sup{border-bottom:1px solid #22222c}
-header.sup .marca{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ee;text-decoration:none;margin-right:auto}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
 header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
 header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
 footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
@@ -21,6 +29,8 @@ main.ancho{max-width:1000px}
 h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
 h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
 h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
 p,ul,ol,table{margin-bottom:14px}
 ul,ol{padding-left:1.4em}
 li{margin-bottom:4px}
@@ -66,11 +76,115 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<header class="sup"><a class="marca" href="../../index.html">anamorf</a>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 602 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z"/><path d="M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z"/><path d="M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z"/><path d="M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z"/><path d="M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z"/><path d="M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z"/><path d="M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z"/><path d="M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z"/><path d="M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z"/><path d="M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z"/><path d="M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z"/><path d="M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z"/><path d="M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z"/><path d="M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z"/><path d="M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z"/><path d="M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"/></svg></a>
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
-<h1>Primeros pasos</h1>
-<p>[Esta guía está por escribir: cómo abrir Asterismo y hacer sonar lo primero.]</p>
+<h1>Guía de Asterismo</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Empezar</a></li><li><a href="#c2">Estrellas</a></li><li><a href="#c3">Sonido</a></li><li><a href="#c4">Cielos</a></li><li><a href="#c5">Ajustes</a></li></ul></nav>
+<h2 id="c1">Empezar</h2>
+<h3>Qué es Asterismo</h3>
+<p>Un secuenciador de constelaciones. Pones estrellas en el cielo y las unas con líneas. Los emisores sueltan cometas que viajan por las líneas; cada estrella que alcanzan los hace sonar o los transforma.</p>
+<p><img loading="lazy" src="cielo.jpg" alt="El cielo con una constelación" loading="lazy"></p>
+<ul><li><strong>Estrella</strong> — un punto con una función (tocar una nota, repartir, contar…).</li><li><strong>Línea</strong> — une dos estrellas; su largo es el tiempo del viaje.</li><li><strong>Cometa</strong> — lo que viaja y dispara el sonido.</li></ul>
+<h3>Tu primera melodía</h3>
+<ul><li>Toca ≡ CIELO y elige «constelación demo» para oír un ejemplo.</li><li>O arma la tuya: abre ESTRELLAS, pon un emisor, una nota y únelos arrastrando desde el punto de la estrella.</li><li>Toca ▶ para sonar. ↶ deshace.</li></ul>
+<p><img loading="lazy" src="cajon.jpg" alt="El cajón de estrellas" loading="lazy"></p>
+<h3>La pantalla</h3>
+<ul><li><strong>≡ CIELO</strong> — plantillas, guardados y vista.</li><li><strong>▶</strong> — inicia y detiene el reloj.</li><li><strong>Chip de tonalidad y tempo</strong> — abre la escala y la velocidad.</li><li><strong>◉</strong> — modo concierto.</li><li><strong>⚙</strong> — configuración y ayuda.</li><li><strong>☝</strong> — modo mano: tocar estrellas para lanzar cometas.</li><li><strong>⌖</strong> — encuadrar todo el cielo.</li><li><strong>SONIDO / PEDALERA / ESTRELLAS</strong> — lo que se construye.</li></ul>
+<h2 id="c2">Estrellas</h2>
+<h3>Tipos de estrella</h3>
+<p><strong>Emisor</strong></p>
+<p>Suelta cometas al cielo, que son los que hacen sonar todo.</p>
+<ul><li><strong>emite</strong> — «una vez» sirve para loops; «cada N pasos» suelta un cometa de forma repetida.</li><li><strong>voz</strong> — con qué voz suenan las notas de los cometas que nacen aquí.</li></ul>
+<p><strong>Nota</strong></p>
+<p>Toca una o más notas al llegar un cometa.</p>
+<ul><li><strong>grados</strong> — notas de la escala; varias a la vez = acorde.</li><li><strong>octava</strong> — registro grave, medio o agudo.</li><li><strong>duración</strong> — cuánto dura la nota, en pasos.</li><li><strong>intensidad</strong> — qué tan fuerte suena.</li><li><strong>salidas</strong> — si tiene varias líneas de salida, elige una al azar o las recorre en ronda.</li></ul>
+<p><strong>Bifurcación</strong></p>
+<p>Copia el cometa por todas sus salidas a la vez. Así una sola línea se convierte en varias voces.</p>
+<p><strong>Unión</strong></p>
+<p>Espera a que lleguen N cometas y recién entonces deja pasar uno. Sirve para sincronizar voces que viajan por caminos distintos.</p>
+<p><strong>Contador</strong></p>
+<p>Cuenta las veces que pasa un cometa: por A salen todos, y cada N vueltas sale uno por B. Con eso armas formas largas, como cuatro vueltas en un acorde y luego cambiar.</p>
+<p><strong>Dado</strong></p>
+<p>Agrega azar. Con una salida, es la probabilidad de que el cometa pase. Con varias, es la probabilidad de ir por A; si no, va por otra al azar.</p>
+<p><strong>Transformador</strong></p>
+<p>No suena: transpone el cometa que pasa.</p>
+<ul><li><strong>transponer</strong> — cuántos grados sube o baja cada vez.</li><li><strong>tope</strong> — al llegar a este valor, la transposición vuelve a 0. Así nacen las progresiones.</li></ul>
+<p><strong>Portal</strong></p>
+<p>El cometa desaparece y sale por el otro portal del mismo canal (A, B o C). Sirve para no cruzar líneas por todo el cielo.</p>
+<p><strong>Sumidero</strong></p>
+<p>Agujero negro: el cometa termina aquí. Úsalo para cerrar un camino.</p>
+<p><strong>Frase</strong></p>
+<p>Al llegar un cometa compone y toca una frase melódica entera.</p>
+<ul><li><strong>largo</strong> — duración de la frase.</li><li><strong>densidad</strong> — cuántas notas lleva.</li><li><strong>ámbito</strong> — qué tan amplia es, en grados.</li><li><strong>cada vez</strong> — repite la misma frase, la varía un poco o crea una nueva.</li><li><strong>otra frase</strong> — cambia la semilla y obtienes una frase distinta.</li></ul>
+<p><img loading="lazy" src="estrella.jpg" alt="Ajustes de una estrella" loading="lazy"></p>
+<h3>Líneas</h3>
+<p><strong>Línea</strong></p>
+<p>Una línea une dos estrellas. Su largo es el tiempo que tarda el cometa en viajar: cada punto es una semicorchea. Con − y + la acortas o alargas moviendo la estrella de destino.</p>
+<h2 id="c3">Sonido</h2>
+<h3>Tonalidad y tempo</h3>
+<p><strong>Tonalidad y tempo</strong></p>
+<p>Define en qué escala suena todo y a qué velocidad. Cambiar la tónica o la escala transpone todo el cielo sin mover las estrellas, porque las notas se guardan como grados de la escala.</p>
+<p><strong>Escala</strong></p>
+<p>El conjunto de notas con el que suena todo (mayor, menor, modos, pentatónicas, exóticas…). Las estrellas guardan grados, así que al cambiarla la música cambia de color sin rearmar nada.</p>
+<p><strong>Swing</strong></p>
+<p>Retrasa los pasos pares para dar balanceo. 0 % = parejo.</p>
+<h3>Sonido de las voces</h3>
+<p><strong>Sonido</strong></p>
+<p>Edita el timbre de cada voz (campana, pulso, colchón). Elige la voz arriba y ajusta la fuente, el filtro, la envolvente y el vibrato. Las teclas de «probar» suenan en la escala actual sin armar nada.</p>
+<p><strong>Fuente</strong></p>
+<p>De dónde nace el sonido.</p>
+<ul><li><strong>motor</strong> — sustractivo (2 osciladores), FM o cuerda.</li><li><strong>onda A / B</strong> — forma de cada oscilador.</li><li><strong>mezcla B</strong> — cuánto se oye el oscilador B (en FM, la profundidad).</li><li><strong>afinación B y desafinar B</strong> — distancia entre A y B; desafinar da cuerpo.</li><li><strong>ruido</strong> — soplido para texturas.</li><li><strong>saturación</strong> — le da aspereza.</li></ul>
+<p><strong>Filtro</strong></p>
+<p>Quita graves o agudos para oscurecer o abrir el sonido.</p>
+<ul><li><strong>tipo</strong> — pasabajos (oscuro), pasabanda o pasaaltos.</li><li><strong>corte</strong> — frecuencia donde empieza a actuar.</li><li><strong>resonancia</strong> — resalta la zona del corte.</li><li><strong>envolvente</strong> — cuánto se abre el filtro con cada nota.</li><li><strong>sigue al teclado</strong> — las notas agudas se abren más.</li></ul>
+<p><strong>Envolvente</strong></p>
+<p>La forma del volumen de cada nota en el tiempo.</p>
+<ul><li><strong>ataque</strong> — qué tan rápido sube.</li><li><strong>caída</strong> — cuánto tarda en bajar al nivel sostenido.</li><li><strong>sostenido</strong> — nivel mientras la nota se mantiene.</li><li><strong>relajación</strong> — cuánto se extingue después de soltarla.</li></ul>
+<p><strong>Vibrato</strong></p>
+<p>Oscila la afinación para dar vida a la nota. Velocidad = qué tan rápido; profundidad = cuánto se desafina.</p>
+<p><img loading="lazy" src="sonido.jpg" alt="La burbuja de sonido" loading="lazy"></p>
+<h3>Pedalera</h3>
+<p><strong>Pedalera</strong></p>
+<p>Efectos de cada voz en cadena, de izquierda a derecha, y el master con efectos compartidos. Toca ON/OFF para activar un pedal, gira las perillas arrastrando arriba/abajo, y usa ◂ ▸ para cambiar el orden.</p>
+<p><strong>Drive</strong></p>
+<p>Distorsión. Tipo: suave, dura, fold o bitcrush. Gain = cuánta; tono = oscuro/brillante; mezcla = proporción con el sonido limpio.</p>
+<p><strong>Chorus</strong></p>
+<p>Duplica el sonido con una afinación que se mece, para ensanchar. Veloc. = ritmo del vaivén, prof. = cuánto, mezcla = cuánto se oye.</p>
+<p><strong>Phaser</strong></p>
+<p>Barrido de filtros que da un efecto de remolino. Realim. lo hace más marcado.</p>
+<p><strong>Trémolo</strong></p>
+<p>Sube y baja el volumen rítmicamente. Forma = seno (suave), triángulo o cuadrada (corte brusco).</p>
+<p><strong>Delay</strong></p>
+<p>Eco compartido por las 3 voces. Tiempo: en figuras del tempo o libre en ms. Realim. = cuántas repeticiones; ping-pong = rebota entre izquierda y derecha; retorno = cuánto vuelve.</p>
+<p><strong>Reverb</strong></p>
+<p>Espacio compartido por las 3 voces. Carácter: sala, placa o ambiente; tamaño y cola = qué tan grande y larga.</p>
+<p><strong>Compresor</strong></p>
+<p>Aplana los volúmenes del master: baja lo que pasa del umbral según la razón. Ganancia compensa el volumen perdido.</p>
+<p><img loading="lazy" src="pedalera.jpg" alt="La pedalera" loading="lazy"></p>
+<h2 id="c4">Cielos</h2>
+<h3>Plantillas y guardados</h3>
+<p><strong>Plantillas</strong></p>
+<p>Cielos de ejemplo ya armados. Reemplazan el cielo actual, pero puedes volver con ↶.</p>
+<p><strong>Guardados</strong></p>
+<p>Seis espacios para guardar tu cielo (estrellas, líneas y tempo). «guardar» sobrescribe el espacio; «abrir» lo carga.</p>
+<p><strong>Vista</strong></p>
+<p>Encuadrar muestra todo el cielo. Concierto oculta los menús y la cámara sigue a los cometas, para tocar o grabar.</p>
+<h3>Modo concierto</h3>
+<p><strong>Concierto</strong></p>
+<p>Cómo se ve la pantalla en modo concierto (el botón ◉).</p>
+<h2 id="c5">Ajustes</h2>
+<h3>Configuración</h3>
+<p><strong>Configuración</strong></p>
+<p>Ajustes de la apariencia, el audio y la forma de tocar. Aquí también está la ayuda completa y el recorrido de bienvenida.</p>
+<p><strong>Visual</strong></p>
+<p>Cómo se ve el cielo. Si la tablet va lenta, prueba «liviano»: baja la calidad y limita a 30 cuadros por segundo.</p>
+<p><strong>Audio</strong></p>
+<p>Rendimiento del motor de sonido. Si oyes cortes, baja las voces simultáneas o activa el buffer estable.</p>
+<p><strong>Tocar</strong></p>
+<p>Comodidades para poner estrellas más rápido.</p>
+<h3>Si algo falla</h3>
+<ul><li><strong>Cortes de sonido</strong> — baja las voces simultáneas o activa el buffer estable.</li><li><strong>Va lento</strong> — activa «liviano» en visual.</li><li>Para avisar de un problema usa «reportar un problema» al final de ⚙.</li></ul>
 </main>
 <footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
 </body>

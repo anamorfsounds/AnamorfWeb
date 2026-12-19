@@ -18,7 +18,7 @@
    "id": "lumen",
    "paquete": "com.anamorf.lumen",
    "nombre": "Lumen",
-   "descripcion": "Un sintetizador experimental que transforma simulaciones y campos visuales en experiencias sonoras. Incluye 12 modos (y creciendo) de generación independientes y una pedalera de efectos para moldear el sonido en tiempo real.",
+   "descripcion": "Un sintetizador experimental que transforma simulaciones y campos visuales en experiencias sonoras. Incluye 15 modos (y creciendo) de generación independientes y una pedalera de efectos para moldear el sonido en tiempo real.",
    "color": "#9E80FF",
    "version": "1.2",
    "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/lumen-v1.2/Lumen.apk",
@@ -44,7 +44,7 @@
    "id": "asterismo",
    "paquete": "com.anamorf.asterismo",
    "nombre": "Asterismo",
-   "descripcion": "Secuenciador melódico basado en nodos. Es el mas nuevo de la familia, muchas actualizaciones por delante.",
+   "descripcion": "Secuenciador melódico basado en nodos. Es el más nuevo de la familia, muchas actualizaciones por delante.",
    "color": "#FFD159",
    "version": "0.3",
    "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/asterismo-v0.3/Asterismo.apk",
@@ -88,7 +88,8 @@
    "mb": 37.8,
    "apps": [
     "com.anamorf.lumen",
-    "com.anamorf.motionsound"
+    "com.anamorf.motionsound",
+    "com.anamorf.pads"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
    "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/cuerdas.zip",
@@ -101,7 +102,8 @@
    "mb": 29.8,
    "apps": [
     "com.anamorf.lumen",
-    "com.anamorf.motionsound"
+    "com.anamorf.motionsound",
+    "com.anamorf.pads"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0) + Univ. of Iowa (saxos alto y soprano)",
    "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/maderas.zip",
@@ -114,7 +116,8 @@
    "mb": 12.3,
    "apps": [
     "com.anamorf.lumen",
-    "com.anamorf.motionsound"
+    "com.anamorf.motionsound",
+    "com.anamorf.pads"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
    "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/bronces.zip",
@@ -127,7 +130,8 @@
    "mb": 26.6,
    "apps": [
     "com.anamorf.lumen",
-    "com.anamorf.motionsound"
+    "com.anamorf.motionsound",
+    "com.anamorf.pads"
    ],
    "licencia": "VSCO 2 CE / VCSL (CC0)",
    "url": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/sonidos-v2/teclas.zip",

@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primeros pasos · Anamorf Drums · anamorf</title>
+<title>Guía de Anamorf Drums · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía de Anamorf Drums · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b10}
@@ -12,7 +19,8 @@ a{color:var(--acento,#8cb4ff)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 header.sup{border-bottom:1px solid #22222c}
-header.sup .marca{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ee;text-decoration:none;margin-right:auto}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
 header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
 header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
 footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
@@ -21,6 +29,8 @@ main.ancho{max-width:1000px}
 h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
 h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
 h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
 p,ul,ol,table{margin-bottom:14px}
 ul,ol{padding-left:1.4em}
 li{margin-bottom:4px}
@@ -66,11 +76,100 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<header class="sup"><a class="marca" href="../../index.html">anamorf</a>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 602 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z"/><path d="M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z"/><path d="M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z"/><path d="M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z"/><path d="M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z"/><path d="M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z"/><path d="M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z"/><path d="M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z"/><path d="M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z"/><path d="M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z"/><path d="M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z"/><path d="M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z"/><path d="M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z"/><path d="M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z"/><path d="M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z"/><path d="M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"/></svg></a>
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
-<h1>Primeros pasos</h1>
-<p>[Esta guía está por escribir: cómo abrir Anamorf Drums y hacer sonar lo primero.]</p>
+<h1>Guía de Anamorf Drums</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Empezar</a></li><li><a href="#c2">Generar</a></li><li><a href="#c3">Sonido</a></li><li><a href="#c4">Tocar en vivo</a></li><li><a href="#c5">Con otras apps</a></li><li><a href="#c6">Ajustes</a></li></ul></nav>
+<h2 id="c1">Empezar</h2>
+<h3>Qué es AnamorfDrums</h3>
+<p>Una batería generativa: eliges un estilo y la app compone el patrón por ti, lo repite y lo hace evolucionar. Tú decides cuánto controlar: dejarla sola, fijar lo que te gusta, o escribir cada golpe.</p>
+<p><img loading="lazy" src="grilla.jpg" alt="La grilla de lanes" loading="lazy"></p>
+<ul><li><strong>Lane</strong> — una fila de la grilla: un instrumento (bombo, caja, hat…).</li><li><strong>Golpe</strong> — cada punto de la fila.</li><li><strong>Estilo</strong> — el género que guía el patrón.</li></ul>
+<h3>Primeros pasos</h3>
+<ul><li>Toca PLAY.</li><li>Elige un ESTILO arriba; si quieres sumar otro, usa «+ MEZCLA».</li><li>RANDOM genera un patrón nuevo. REGEN lo varía poco a poco.</li><li>Si te gusta, toca FIJAR: los golpes dejan de cambiar.</li><li>Mantén apretado el nombre de una lane para ver sus ajustes; tócalo una vez para silenciarla.</li></ul>
+<h3>La pantalla</h3>
+<ul><li><strong>Arriba</strong> — presets, kits, biblioteca, estilo, tempo, conexión y ⚙.</li><li><strong>Abajo</strong> — PLAY, grabar, REGEN, RANDOM, FIJAR, corazón, FOTOS, MANUAL, FX, NIVELES y manos.</li><li><strong>+ lane</strong> — agrega otra fila.</li></ul>
+<h2 id="c2">Generar</h2>
+<h3>Estilo y mezcla</h3>
+<p><strong>Estilo</strong></p>
+<p>El género que guía el patrón: define qué golpes caen en cada tiempo. «+ MEZCLA» suma un segundo género; su peso se ajusta con el %.</p>
+<p><strong>Peso del segundo</strong></p>
+<p>Cuánto pesa el segundo género en la mezcla de estilos. 50 % = mitad y mitad.</p>
+<p><strong>Azar</strong></p>
+<p>0 genera patrones muy musicales y parecidos al estilo. 1 permite cosas raras e inesperadas.</p>
+<p><strong>Conversación</strong></p>
+<p>Qué tanto las lanes se escuchan entre sí: si una toca fuerte, otra deja espacio o responde.</p>
+<h3>REGEN, FIJAR y FOTOS</h3>
+<p><strong>Regenerar</strong></p>
+<p>Elige qué capas se vuelven a sortear: golpes, velocity, tono, caída, paneo, flam y redobles. Lo que no marques queda igual.</p>
+<ul><li><strong>FIJAR</strong> — congela los golpes y su evolución; REGEN no actúa mientras esté activo.</li><li><strong>FOTOS</strong> — guarda hasta 8 estados del patrón: toca una vacía para tomar, una llena para recuperarla.</li></ul>
+<h3>Tu estilo (corazón)</h3>
+<p><strong>Tu estilo</strong></p>
+<p>La app aprende de los patrones que le das al corazón y los mezcla con el estilo elegido. «cuánto manda tu gusto» define el peso.</p>
+<h3>Modo manual</h3>
+<p>MANUAL congela el patrón. Toca un punto para encenderlo o apagarlo. VEL edita la fuerza de cada golpe y FLAM agrega el golpe doble.</p>
+<p><img loading="lazy" src="manual.jpg" alt="Modo manual" loading="lazy"></p>
+<h2 id="c3">Sonido</h2>
+<h3>Kits y biblioteca</h3>
+<p><img loading="lazy" src="kits.jpg" alt="Kits" loading="lazy"></p>
+<p><strong>Kits</strong></p>
+<p>Cambia el conjunto de sonidos de todas las lanes de una vez. «Muro» arma un ensamble grande de percusión.</p>
+<p><strong>Biblioteca</strong></p>
+<p>Tus samples y sets: cárgalos en una lane, escúchalos con el dedo y arma pools de sonidos para que cada lane varíe.</p>
+<p><strong>Pool de samples</strong></p>
+<p>El conjunto de sonidos entre los que una lane puede variar al azar.</p>
+<h3>Ajustes de una lane</h3>
+<ul><li><strong>nivel y paneo</strong> — volumen y posición en el estéreo.</li><li><strong>tono, caída, ataque y timbre</strong> — moldean el sonido.</li><li><strong>probabilidad</strong> — cuánto suena cada golpe.</li></ul>
+<p><strong>Dinámica</strong></p>
+<p>Diferencia entre golpes fuertes y suaves. Los suaves son las notas fantasma.</p>
+<p><strong>Micro-timing</strong></p>
+<p>Adelanta o atrasa un poco los golpes al azar para que suene más humano.</p>
+<p><strong>Doble golpe</strong></p>
+<p>Probabilidad de que un golpe se repita rápido (flam).</p>
+<h3>Efectos</h3>
+<p><img loading="lazy" src="efectos.jpg" alt="El panel de efectos" loading="lazy"></p>
+<p><strong>Efectos</strong></p>
+<p>Pedalera de la batería completa o de una lane. Cada pedal se activa por separado y tiene sus propios controles.</p>
+<p><strong>Delay</strong></p>
+<p>Eco: repite el sonido. Tiempo = distancia entre repeticiones; feedback = cuántas veces se repite; mezcla = cuánto se oye.</p>
+<p><strong>Reverb</strong></p>
+<p>Espacio: hace que suene en una sala. Más cola = sala más grande.</p>
+<p><strong>Drive</strong></p>
+<p>Distorsión: ensucia y engorda el sonido. Ganancia = cuánto, tono = oscuro o brillante.</p>
+<p><strong>Compresor</strong></p>
+<p>Aplana los golpes fuertes para que el conjunto suene más compacto y parejo.</p>
+<h3>Niveles</h3>
+<p><strong>Niveles</strong></p>
+<p>El volumen de todas las lanes en un solo lugar, para mezclar de un vistazo.</p>
+<h2 id="c4">Tocar en vivo</h2>
+<h3>Manos y gestos</h3>
+<p><strong>Manos</strong></p>
+<p>Gestos con 1 a 5 dedos sobre la grilla: cada cantidad de dedos controla un efecto mientras los mantienes apoyados.</p>
+<p><strong>Gestos</strong></p>
+<p>2 dedos filtro · 3 glitch · 4 reverb · 5 pasaaltos. Apóyalos sobre la grilla y muévelos.</p>
+<p><strong>Dos manos</strong></p>
+<p>La mitad izquierda y la derecha de la pantalla controlan efectos distintos.</p>
+<h3>Presets y grabación</h3>
+<p><strong>Presets</strong></p>
+<p>Guarda y carga el estado completo: patrón, sonidos, efectos y fotos. Úsalo para volver a un ritmo que te gustó.</p>
+<p><strong>Grabar y exportar</strong></p>
+<p>Graba lo que suena y expórtalo como audio, o guarda los patrones como MIDI. ● graba en vivo.</p>
+<h2 id="c5">Con otras apps</h2>
+<h3>Link wifi y MIDI</h3>
+<p><strong>Con tus apps</strong></p>
+<p>Conexión por wifi con tus otras apps (Lumen, Motionsound…): comparten tempo y fase, y pueden mandarse efectos.</p>
+<p><strong>Reloj maestro</strong></p>
+<p>Tus otras apps siguen el tempo de esta, y arrancan y paran con ella.</p>
+<p><strong>Mapeo MIDI</strong></p>
+<p>Asigna controles del MidiControllerBuilder a los parámetros de la app. Con el modo mapeo aparece una casilla junto a cada control.</p>
+<h2 id="c6">Ajustes</h2>
+<h3>Global</h3>
+<p><strong>Global</strong></p>
+<p>Ajustes de toda la app, en pestañas.</p>
+<ul><li><strong>SONIDO</strong> — tempo, volumen y estilo.</li><li><strong>GENERAR</strong> — cuánto azar y cuánta conversación hay entre lanes.</li><li><strong>VISUAL</strong> — cómo se dibuja la grilla.</li><li><strong>APPS</strong> — conexión con tus otras apps.</li><li><strong>AYUDA</strong> — guía, recorrido y reportes.</li></ul>
+<h3>Si algo falla</h3>
+<ul><li><strong>Cortes de sonido</strong> — baja la cantidad de lanes o invitados del muro.</li><li>Para avisar de un problema usa «reportar un problema» en ⚙ → AYUDA.</li></ul>
 </main>
 <footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
 </body>

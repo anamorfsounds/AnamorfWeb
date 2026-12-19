@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primeros pasos · Lumen · anamorf</title>
+<title>Guía de Lumen · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía de Lumen · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b10}
@@ -12,7 +19,8 @@ a{color:var(--acento,#8cb4ff)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 header.sup{border-bottom:1px solid #22222c}
-header.sup .marca{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ee;text-decoration:none;margin-right:auto}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
 header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
 header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
 footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
@@ -21,6 +29,8 @@ main.ancho{max-width:1000px}
 h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
 h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
 h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
 p,ul,ol,table{margin-bottom:14px}
 ul,ol{padding-left:1.4em}
 li{margin-bottom:4px}
@@ -66,11 +76,433 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<header class="sup"><a class="marca" href="../../index.html">anamorf</a>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 602 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z"/><path d="M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z"/><path d="M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z"/><path d="M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z"/><path d="M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z"/><path d="M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z"/><path d="M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z"/><path d="M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z"/><path d="M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z"/><path d="M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z"/><path d="M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z"/><path d="M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z"/><path d="M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z"/><path d="M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z"/><path d="M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z"/><path d="M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"/></svg></a>
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
-<h1>Primeros pasos</h1>
-<p>[Esta guía está por escribir: cómo abrir Lumen y hacer sonar lo primero.]</p>
+<h1>Guía de Lumen</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Primeros pasos</a></li><li><a href="#c2">La pantalla</a></li><li><a href="#c3">Los modos</a></li><li><a href="#c4">Sonido</a></li><li><a href="#c5">Efectos</a></li><li><a href="#c6">Visual</a></li><li><a href="#c7">Grabación</a></li><li><a href="#c8">MIDI y conexiones</a></li><li><a href="#c9">Ajustes</a></li><li><a href="#c10">Problemas comunes</a></li></ul></nav>
+<h2 id="c1">Primeros pasos</h2>
+<h3>Qué es Lumen</h3>
+<p>Lumen es un instrumento que se toca tocando la pantalla. Cada modo es un mundo que se ve y suena: tinta, lluvia, luciérnagas, cuentas colgantes, voces que se desfasan.</p>
+<p>No hace falta saber música: todas las notas salen de la escala elegida, así que nada desafina.</p>
+<h3>Empezar en un minuto</h3>
+<ul><li>Toca y arrastra en cualquier parte de la pantalla.</li><li>Cambia de modo con ‹ › arriba, o toca el nombre del modo para ver todos.</li><li>Cambia la escala en el botón de tonalidad, arriba.</li><li>Cambia el sonido en el botón de sonido, abajo a la derecha.</li><li>Cambia cómo se comporta el modo en el botón del medio, abajo a la derecha.</li></ul>
+<h3>Repetir el recorrido</h3>
+<p>El recorrido de bienvenida aparece la primera vez. Puedes repetirlo cuando quieras con el botón &quot;Ver el recorrido&quot;, al principio de esta ayuda.</p>
+<h2 id="c2">La pantalla</h2>
+<h3>El mapa de la pantalla</h3>
+<p><img loading="lazy" src="principal.jpg" alt="La pantalla principal" loading="lazy"></p>
+<ul><li><strong>Arriba a la izquierda</strong> — pantalla completa (⤢). Vuelve a tocar (⤡) para salir.</li><li><strong>Arriba al centro</strong> — modo, tonalidad, tempo, Conectar y medidor de nivel.</li><li><strong>Arriba a la derecha</strong> — Ayuda, Ajustes y debajo &quot;● REC&quot; para grabar.</li><li><strong>Abajo a la derecha</strong> — Sonido, Modo y MIDI.</li><li><strong>Abajo a la izquierda</strong> — Visual, y en Bordón el botón de congelar ❄.</li><li>El resto es el instrumento: ahí se toca.</li></ul>
+<h3>Elegir un modo</h3>
+<ul><li><strong>‹ ›</strong> — pasa al modo anterior o siguiente. También puedes deslizar sobre el nombre.</li><li><strong>Tocar el nombre</strong> — abre la galería con todos los modos animados. Toca uno para elegirlo; toca fuera o vuelve atrás para cerrar.</li></ul>
+<p><img loading="lazy" src="galeria.jpg" alt="La galería de modos" loading="lazy"></p>
+<h3>Tonalidad y afinación</h3>
+<p>El botón de tonalidad abre una tarjeta con todo lo que decide qué notas suenan.</p>
+<p><img loading="lazy" src="tonalidad.jpg" alt="La tarjeta de tonalidad" loading="lazy"></p>
+<p><strong>Escala</strong> — 30 escalas, agrupadas por pestañas.</p>
+<p><strong>Tónica</strong> — la nota de partida.</p>
+<p><strong>Rango</strong> — cuántas octavas ocupa la pantalla (1 a 5).</p>
+<p><strong>Octava base</strong> — sube o baja todo (-2 a +2).</p>
+<p><strong>Afinación</strong> — temperamentos distintos del habitual, para otros colores de afinación.</p>
+<p><strong>Cantidad</strong> — cuánto se aplica esa afinación (0 a 100 %). Abajo aparece con qué escalas va bien.</p>
+<h3>Tempo</h3>
+<p>El botón de tempo marca el pulso (40 a 240 BPM). Lo usan sobre todo Células, Cuadros, Terminal y Fase, y los efectos que siguen el tempo.</p>
+<p>En Células aparece además Feeling. Si tienes AnamorfDrums conectado, Lumen puede seguir su tempo solo (ver &quot;Conectar&quot;).</p>
+<h3>Medidor de nivel</h3>
+<p><strong>Verde</strong> — todo bien.</p>
+<p><strong>Ámbar</strong> — cerca del máximo, o el limitador está trabajando.</p>
+<p><strong>Rojo</strong> — el limitador está apretando fuerte: baja el volumen en la pestaña Mezcla.</p>
+<h3>Burbujas (ventanas)</h3>
+<p>Los paneles se abren como ventanas flotantes, y puedes tener varias a la vez mientras sigues tocando.</p>
+<p><img loading="lazy" src="burbujas.jpg" alt="Paneles abiertos como burbujas" loading="lazy"></p>
+<ul><li><strong>Mover</strong> — arrastra la barra de título. Recuerda la posición en vertical y en horizontal.</li><li><strong>Plegar</strong> — doble toque en el título.</li><li><strong>Cambiar tamaño</strong> — arrastra la esquina.</li><li><strong>Cerrar</strong> — ✕ en la ventana, o en el botón que la abrió.</li><li><strong>Traer al frente</strong> — toca el botón de una ventana que quedó tapada.</li><li><strong>Separar</strong> — en Sonido, ⧉ saca la pestaña actual a su propia ventana.</li><li><strong>Botón atrás del teléfono</strong> — cierra primero la ayuda, luego la ventana de arriba, y al final pregunta si quieres salir.</li></ul>
+<h3>Los &quot;?&quot;</h3>
+<p>Muchas secciones tienen un &quot;?&quot; al lado. Tócalo para leer la explicación ahí mismo, sin salir. La burbuja se puede arrastrar y se cierra tocando fuera.</p>
+<p>El &quot;?&quot; fijo de arriba a la derecha ofrece dos caminos: &quot;Ayuda de este modo&quot; abre directo la página del modo en que estás, y &quot;Ayuda general&quot; abre esta guía completa.</p>
+<p><img loading="lazy" src="menu-ayuda.jpg" alt="El menú del ? de arriba" loading="lazy"></p>
+<h3>Salir y guardar</h3>
+<p>Al salir, Lumen pregunta si quieres &quot;Guardar y salir&quot;, &quot;Salir sin guardar&quot; o &quot;Cancelar&quot;. Si guardas, la próxima vez vuelve como lo dejaste.</p>
+<h2 id="c3">Los modos</h2>
+<h3>Lo común a todos</h3>
+<p>Abre el botón Modo (abajo a la derecha). Arriba están las escenas, después &quot;Universal&quot; y luego los ajustes propios del modo.</p>
+<p><img loading="lazy" src="panel-modo.jpg" alt="El panel del modo" loading="lazy"></p>
+<p><strong>Caos</strong> — cuánto azar o inestabilidad. En cada modo hace algo distinto (se explica en cada uno).</p>
+<p><strong>Densidad</strong> — cuánta actividad (Deriva y Células).</p>
+<p><strong>Eje horizontal</strong> — qué hace arrastrar de lado: Ninguno, Brillo del sonido o Isomórfico (Deriva, Bordón y Destello).</p>
+<p><strong>Sensores</strong> — &quot;Usar acelerómetro&quot; hace que inclinar el teléfono mueva cosas; elige a qué aplicar y usa &quot;Centrar acá&quot; para marcar la posición de reposo.</p>
+<h3>Escenas</h3>
+<p>Una escena guarda todos los ajustes de un modo.</p>
+<ul><li><strong>← →</strong> — recorren las escenas sin cambiar nada.</li><li><strong>Tocar la tarjeta</strong> — la carga.</li><li><strong>★</strong> — escena de fábrica; no se puede modificar.</li><li><strong>＋ Guardar escena actual</strong> — crea una nueva.</li><li><strong>💾 Guardar cambios</strong> — pisa la escena elegida.</li><li><strong>🗑 Borrar</strong> — pide confirmación.</li><li><strong>Exportar</strong> — un archivo con las escenas de este modo o de todos.</li><li><strong>Importar</strong> — trae escenas desde un archivo.</li></ul>
+<h3>Deriva</h3>
+<p><img loading="lazy" src="modo-deriva.jpg" alt="Deriva" loading="lazy"></p>
+<p>Tinta viva en tres capas. Mientras tocas salen granos de sonido; la altura es la posición vertical. Al arrastrar dejas un rastro de tinta que empuja los cuerpos; los cuerpos que se funden suenan juntos y un empujón fuerte parte uno en dos.</p>
+<p><strong>Grano de toque</strong> — Distancia entre granos, Duración de nota, Variación de duración, Velocity fija o Velocity de toque (con su Variación), Responsividad al gesto y &quot;Velocidades independientes por dedo&quot;.</p>
+<p><strong>Grano de fondo</strong> — el sonido que sigue solo: Cantidad de voces, Duración, Volumen, Variación, Velocidad de disparo y Velocidades independientes.</p>
+<p><strong>Movimiento y tinta</strong> — Comportamiento (Caminata, Órbita, Rebote, Espiral, Ocho, Enjambre), Fuerza de la tinta, Magnetismo, Fusión suena, La tinta parte los cuerpos.</p>
+<p><strong>Caos</strong> — vaivén del fondo.</p>
+<h3>Bordón</h3>
+<p><img loading="lazy" src="modo-bordon.jpg" alt="Bordón" loading="lazy"></p>
+<p>Un sonido sostenido por cada dedo, con varias formas de luz. Mientras el dedo está apoyado suena; arrastrar cambia la nota.</p>
+<p><strong>❄ Congelar</strong> — mantén apretado el botón de abajo a la izquierda (o activa &quot;❄ Congelar&quot; en el panel) y levanta los dedos: sus notas quedan sonando.</p>
+<ul><li>Tocar una nota congelada la agarra para arrastrarla.</li><li>Soltarla sin ❄ la apaga.</li><li>Doble toque en el copo suelta todas.</li><li>El pedal de sostenido (CC64) hace lo mismo, y el botón se puede mapear por MIDI.</li></ul>
+<p>&quot;Mostrar botón ❄&quot; lo esconde si no lo usas. Caos — inestabilidad del timbre.</p>
+<h3>Células</h3>
+<p><img loading="lazy" src="modo-celulas.jpg" alt="Células" loading="lazy"></p>
+<p>Vida celular que respira al tempo. Toca o arrastra para sembrar (o matar) células; cada generación suena según dónde viven.</p>
+<p><strong>Crear vida / Matar células</strong> — qué hace el dedo.</p>
+<p><strong>Resolución</strong> — grilla Gruesa, Media o Fina, y Proporción de celdas.</p>
+<p><strong>Reglas</strong> — Clásica, Coral o Laberinto.</p>
+<p><strong>Expectativa de vida</strong> — cuánto duran.</p>
+<p><strong>Polifonía máxima</strong> — notas por generación.</p>
+<p><strong>Caos</strong> — mutación espontánea.</p>
+<h3>Destello</h3>
+<p><img loading="lazy" src="modo-destello.jpg" alt="Destello" loading="lazy"></p>
+<p>Ráfagas de luz: chispas, grietas y flores. Cada toque lanza una ráfaga de notas con ecos.</p>
+<p><strong>Tamaño de ráfaga, Radio de dispersión</strong> — cuántas notas y qué tan abiertas.</p>
+<p><strong>Ecos (0 a 4)</strong> — repeticiones. &quot;Ecos a tempo&quot; elige la figura (1/8, 1/8 con puntillo, tresillo, 1/4 o libre) y &quot;Transponer ecos&quot; los cambia de altura.</p>
+<p><strong>Arpegio</strong> — Sube, Baja, Se abre o Al azar.</p>
+<p><strong>Límite de disparos</strong> — tope para que no se sature.</p>
+<p><strong>Cargar</strong> — mantén y suelta: la ráfaga sale al soltar.</p>
+<p><strong>Segundo dedo fija la tónica</strong> — un dedo cambia la nota base mientras otro toca.</p>
+<p><strong>Caos</strong> — rompe la escala.</p>
+<h3>Lluvia</h3>
+<p><img loading="lazy" src="modo-lluvia.jpg" alt="Lluvia" loading="lazy"></p>
+<p>Lluvia sobre un lago; cada onda es una nota.</p>
+<ul><li><strong>Toca el cielo</strong> — un chubasco.</li><li><strong>Toca el agua</strong> — una onda.</li><li><strong>Arrastra la luna</strong> — las gotas que caen en su reflejo suenan distinto.</li></ul>
+<p>Cantidad de gotas, Velocidad de caída, Viento, Tamaño de gota, Salpicaduras y Probabilidad de tormenta. Caos — turbulencia del viento.</p>
+<h3>Luciérnagas</h3>
+<p><img loading="lazy" src="modo-luciernagas.jpg" alt="Luciérnagas" loading="lazy"></p>
+<p>Una laguna de luciérnagas que se van poniendo de acuerdo para brillar juntas.</p>
+<p><strong>El dedo</strong> — Tocar es linterna y mantener atrae (de fábrica), o solo linterna, atraer, guiar el grupo o espantar.</p>
+<p>Acople, Probabilidad de sincronía, Alcance de la vista, Colmena global, Retardo de contagio — cómo se contagian el parpadeo.</p>
+<p><strong>Especies</strong> — de 1 a 3.</p>
+<p><strong>Humor</strong> — automático, al azar o manual (de calma a excitación).</p>
+<p><strong>Reloj</strong> — libre o a tempo (cada ½, 1, 2 o 4 pulsos, o período natural).</p>
+<p><strong>Qué da la nota</strong> — la altura, la comunidad o una mezcla; también cuáles suenan, polifonía y notas por segundo.</p>
+<p><strong>Velocidad de vuelo y Ganas de posarse</strong> — cómo se mueven. Caos — erraticismo.</p>
+<h3>Cuadros</h3>
+<p><img loading="lazy" src="modo-cuadros.jpg" alt="Cuadros" loading="lazy"></p>
+<p>Cuadros rítmicos al estilo Mondrian. Cada cuadro tiene su propio ritmo y su altura depende de dónde está.</p>
+<ul><li><strong>Tocar el fondo</strong> — crea un cuadro.</li><li><strong>Tocar un cuadro</strong> — lo silencia o lo vuelve a activar.</li><li><strong>Arrastrar una línea</strong> — corre los cuadros en semicorcheas.</li><li><strong>Lanzar una línea</strong> — sigue sola hasta que coincide; tócala para detenerla.</li></ul>
+<p>Tamaño, Variación, Cantidad máxima, Forma y Naturalidad — cómo son los cuadros.</p>
+<p><strong>Al nacer</strong> — alineado al pulso o justo cuando lo tocas.</p>
+<p>Grilla en tiempo real, Nota larga (probabilidad y duración), Ritmo que crece.</p>
+<p><strong>Coincidencias</strong> — marcarlas con un destello o un acento, y choques por vuelta.</p>
+<p><strong>🗑 Limpiar cuadros</strong> — borra todo. Caos — variación rítmica entre cuadros.</p>
+<h3>Pelotas</h3>
+<p><img loading="lazy" src="modo-pelotas.jpg" alt="Pelotas" loading="lazy"></p>
+<p>Pelotas que rebotan y chocan; cada choque suena. Tocar empuja las cercanas, como sacudir la mesa. Inclinar el teléfono las hace rodar.</p>
+<p>Cantidad, Tamaño, Elasticidad y Gravedad. Caos — empuje extra al chocar.</p>
+<h3>Carillón</h3>
+<p><img loading="lazy" src="modo-carillon.jpg" alt="Carillón" loading="lazy"></p>
+<p>Tubos colgantes: los largos suenan graves y los cortos agudos.</p>
+<ul><li>Tocar un tubo lo golpea; pasar el dedo los rasguea.</li><li>Arrastrar los empuja y los hace girar.</li><li>Inclinar el teléfono sopla viento.</li></ul>
+<p>Colgantes (1 a 4), Tubos (2 a 7), Tamaño, Viento, Amortiguación, Variación y Material (Madera, Vidrio, Metal o Mixto). Caos — turbulencia.</p>
+<h3>Cortina</h3>
+<p><img loading="lazy" src="modo-cortina.jpg" alt="Cortina" loading="lazy"></p>
+<p>Cuentas colgantes: suenan cuando chocan las de hilos vecinos; arriba suena más agudo.</p>
+<ul><li>Pasar el dedo abre la cortina.</li><li>Agarra una cuenta y suéltala para que golpee.</li></ul>
+<p>Hilos, bolitas, tamaño, viento, amortiguación, gravedad, peso, rebote, rigidez, torsión y vaivén en profundidad.</p>
+<p><strong>Corte de abajo</strong> — Parejo, En V, Ola o Escalera.</p>
+<p><strong>Riel</strong> — Recto, Arco o Doble fila.</p>
+<h3>ASCII</h3>
+<p><img loading="lazy" src="modo-ascii.jpg" alt="ASCII" loading="lazy"></p>
+<p>Un paisaje hecho de caracteres. Toca o arrastra para mutar celdas y hacerlas sonar.</p>
+<p>Densidad de grilla y Regiones de color. Caos — el paisaje muta solo.</p>
+<h3>Medusas</h3>
+<p><img loading="lazy" src="modo-medusas.jpg" alt="Medusas" loading="lazy"></p>
+<p>Medusas que laten y siguen la corriente.</p>
+<ul><li><strong>Tocar una campana</strong> — se hunde y se sobresalta.</li><li><strong>Arrastrar</strong> — dibuja un camino de corriente; cada punto del camino suena cuando pasan.</li></ul>
+<p>Cantidad, Tamaño, Ritmo del latido, Ganas de seguir el camino, Corriente.</p>
+<p><strong>Melodía</strong> — Seguir melodía, Ajuste al pulso, Subdivisión, Silencios y Repetir motivo. Caos — nado errático.</p>
+<h3>Telaraña</h3>
+<p><img loading="lazy" src="modo-telarana.jpg" alt="Telaraña" loading="lazy"></p>
+<p>Una araña teje su tela y cada tramo nuevo suena. Toca o arrastra sobre los hilos para puntearlos.</p>
+<p>Radios (5 a 16), Anillos (2 a 10) y Velocidad de tejido. Caos — irregularidad de la tela.</p>
+<h3>Terminal</h3>
+<p><img loading="lazy" src="modo-terminal.jpg" alt="Terminal" loading="lazy"></p>
+<p>Una memoria de dígitos que se repite y se va corrompiendo. Cada toque escribe o borra un dígito y suena; arrastrar mueve el brillo y deja ondas.</p>
+<p><strong>Caos</strong> — corrompe la memoria. La apariencia se ajusta en Visual.</p>
+<h3>Fase: lo básico</h3>
+<p><img loading="lazy" src="modo-fase.jpg" alt="Fase" loading="lazy"></p>
+<p>Una célula musical repetida por varias voces que se van corriendo unas respecto de otras.</p>
+<h3>Fase: gestos</h3>
+<p>Sobre una voz:</p>
+<ul><li><strong>Un dedo arrastrando</strong> — la mueves o la lanzas (cambia su fase).</li><li><strong>Tocar un punto</strong> — apaga o prende esa nota.</li><li><strong>Mantener</strong> — congela ❄.</li></ul>
+<p>En el vacío:</p>
+<ul><li><strong>Un dedo</strong> — siembra una nota en una grilla de 4×3 (a la derecha sube un grado, arriba las tres siguientes). Si sigues un ritmo, construyes una célula nueva.</li><li><strong>Dejar quieto</strong> — suena la resultante.</li><li><strong>Dos dedos deslizando</strong> — nueva voz que se desfasa. Girar — cambia el tempo. Tocar sobre una voz — la silencia.</li><li><strong>Tres dedos</strong> — todas vuelven al unísono.</li><li><strong>Doble toque al centro</strong> — célula nueva. Arrastrar hacia afuera — &quot;llamada&quot;: cambia el acorde.</li></ul>
+<h3>Fase: ajustes</h3>
+<p><strong>🎲 Azar con sentido</strong> — genera algo nuevo que suene bien. ↶ Deshacer vuelve atrás.</p>
+<p><strong>Célula</strong> — Largo, Densidad, Mutación y Pulsos por negra.</p>
+<p><strong>Voces (4)</strong> — prender, Proceso de desfase, Octava y &quot;Toca acordes&quot;.</p>
+<p><strong>Desfase</strong> — Deriva, Vueltas (fija, paso o nota), Estiramiento y Naturalidad.</p>
+<p><strong>Escucha</strong> — Mantener en vacío = resultante, Resultante en olas, Qué dobla, Ciclo de acordes, Llamada y Respiración.</p>
+<p><strong>Conexiones</strong> — Seguir reloj de AnamorfDrums, Salida MIDI, Un canal por voz y Canal MIDI.</p>
+<h2 id="c4">Sonido</h2>
+<h3>La ventana de Sonido</h3>
+<p><img loading="lazy" src="sonido.jpg" alt="La ventana de Sonido" loading="lazy"></p>
+<p>Se abre con el botón de sonido, abajo a la derecha. Tiene cuatro pestañas: Timbre, Motor, Efectos y Mezcla.</p>
+<h3>Voces</h3>
+<p>Arriba puedes elegir &quot;General&quot; o una voz.</p>
+<ul><li><strong>● / ○</strong> — la voz está prendida o apagada. Una voz apagada suena con el timbre General.</li><li><strong>‹ Oct n ›</strong> — octava de esa voz; tocar el número la vuelve a 0.</li><li>Apagar / Prender y Solo, para escucharla sola.</li></ul>
+<h3>Timbre</h3>
+<p><strong>Presets</strong> — ← nombre → recorre los sonidos. &quot;🎲 Aleatorio&quot; crea una combinación nueva, &quot;💾 Guardar como…&quot; guarda el tuyo y &quot;🗑 Borrar&quot; elimina uno propio.</p>
+<p><strong>Sintetizador</strong> — Forma de onda (seno, triángulo, cuadrada, sierra), Resonancia, Mezcla de ruido y Sub-oscilador.</p>
+<p><strong>Grano</strong> — Filtro (brillo), Envolvente de filtro, Ataque y Release.</p>
+<p><strong>Bordón</strong> — tipo de filtro, Capas armónicas (1 a 4), Glide y Dispersión de capas.</p>
+<h3>Grabar tu propio grano (Deriva)</h3>
+<p>En Timbre, &quot;Granular de muestra&quot; reemplaza el sintetizador por una grabación tuya.</p>
+<ul><li>Activar, y elegir la fuente: la señal propia de Lumen o el micrófono.</li><li>⏺ Grabar (máximo 20 segundos), ⏹ para terminar, 🗑 para borrar.</li><li>En pantalla, lo horizontal es el punto de la grabación y lo vertical la velocidad y altura.</li><li>🧊 Congelar posición, Rango vertical (0 a 36 semitonos), duración y dispersión de los granos de toque y de fondo.</li></ul>
+<h3>Motor: controles avanzados</h3>
+<p>La pestaña Motor no aparece en &quot;Modo liviano&quot;.</p>
+<p><strong>Motor 2</strong></p>
+<p>Es el mismo motor que la pestaña Timbre, con todos sus controles finos. Su volumen está en la pestaña Mezcla.</p>
+<p>Mientras todo siga en su valor de fábrica no cambia nada del sonido; apenas mueves algo, entra en juego.</p>
+<p><strong>♡</strong> — guarda el sonido actual como favorito (con un nombre ya puesto, editable). ‹ › recorren los favoritos; tocar el nombre abre la lista.</p>
+<p><strong>🎲</strong> — una combinación nueva al azar.</p>
+<p><strong>↔↕ / ↔ / ↗</strong> — cómo se arrastran las perillas y barras (cada toque pasa al siguiente). ↔↕ Ambas (de fábrica): de lado o de arriba a abajo; en una barra, un arrastre vertical rápido mueve la lista, y para ajustarla en vertical deja el dedo quieto un instante (vibra) y arrastra. ↔ Horizontal: solo de lado. ↗ Diagonal: hacia arriba-derecha sube.</p>
+<p>Perillas: arrastra desde cualquier punto, el valor se mueve desde donde estaba (un toque no lo hace saltar). Doble toque = vuelve al valor de fábrica.</p>
+<h3>Fuentes de sonido</h3>
+<p>Sinte</p>
+<p><strong>Oscilador A</strong></p>
+<p>La fuente del sonido en modo Sinte: una forma de onda clásica o una wavetable.</p>
+<p><strong>Forma de onda</strong> — Seno (suave), Triángulo, Cuadrada (hueca), Sierra (brillante), Pulso (con ancho ajustable) y tres wavetables (Cálida, Brillante, Vocal).</p>
+<p>Si A o B usan Pulso aparecen:</p>
+<p><strong>Ancho</strong> — ancho del pulso; 50% es una cuadrada, en los extremos se vuelve fino y nasal.</p>
+<p><strong>PWM Hz</strong> — velocidad del LFO propio que mueve el ancho (0 = quieto).</p>
+<p><strong>PWM prof.</strong> — cuánto lo mueve. Con algo de profundidad da ese coro &quot;vivo&quot; de los sintes análogos.</p>
+<p>Cuerda</p>
+<p><strong>Cuerda (Karplus-Strong)</strong></p>
+<p>Simula una cuerda pulsada: un golpe de ruido que resuena en una cuerda virtual.</p>
+<p><strong>Decay</strong> — cuánto sigue sonando la cuerda (sustain).</p>
+<p><strong>Amortig.</strong> — cuánto se apagan los agudos a medida que suena: alto = cuerda de nylon/apagada, bajo = metálica.</p>
+<p><strong>Posición</strong> — dónde se pulsa la cuerda. Cambia el carácter: centro = lleno, punta = nasal.</p>
+<p><strong>Dureza</strong> — qué tan duro es el golpe. Solo colorea el ataque, no el resto de la nota.</p>
+<p>Granular</p>
+<p><strong>Nube granular</strong></p>
+<p>El sonido se arma con muchos granos cortos leídos de una tabla de onda.</p>
+<p><strong>Posición</strong> — de qué parte de la tabla se leen los granos.</p>
+<p><strong>Tamaño</strong> — largo de cada grano: chico = áspero/zumbido, grande = liso.</p>
+<p><strong>Densidad</strong> — cuántos granos por segundo.</p>
+<p><strong>Spray</strong> — cuánto varía la posición de lectura entre granos.</p>
+<p><strong>Jitter</strong> — desafinación al azar de cada grano: da un coro difuso.</p>
+<p>Samples</p>
+<p><strong>Samples</strong></p>
+<p>Grabaciones reales (VSCO 2), en estéreo y con varias intensidades: tocar suave elige la toma suave.</p>
+<p>La primera vez que eliges un instrumento tarda unos segundos en cargar.</p>
+<p>Al entrar a Samples se abre el filtro y se apagan sub y ruido (a una grabación real eso la vuelve &quot;plástica&quot;); al volver a Sinte se restaura lo que tenías.</p>
+<p>Duración: cuánto dura cada nota, sin importar lo que pida el modo. En &quot;modo&quot; (todo a la izquierda) manda el modo, como siempre. Súbela para que las notas duren más y se pisen entre ellas: así la envolvente alcanza a desplegarse. Ojo, notas muy largas ocupan más voces, y si se llenan, se apaga la más baja.</p>
+<p><strong>Instrumento</strong> — qué grabación usar.</p>
+<p><strong>Inicio</strong> — salta parte del ataque de la grabación (más suave, tipo &quot;pad&quot;).</p>
+<p><strong>Brillo vel.</strong> — cuánto más brillante suena al tocar fuerte.</p>
+<p><strong>Ancho</strong> — ancho estéreo: 0 = mono, 100 = como se grabó, 150 = más abierto.</p>
+<h3>Oscilador B</h3>
+<p><strong>Oscilador B</strong></p>
+<p>Un segundo oscilador que modula al A (solo en modo Sinte).</p>
+<p>Rol de B:</p>
+<p><strong>Apagado</strong> — B no hace nada.</p>
+<p><strong>FM</strong> — modula la fase de A: timbres metálicos, campanas, bajos FM.</p>
+<p><strong>Ring</strong> — multiplica A por B: sonidos inarmónicos tipo campana/robot.</p>
+<p><strong>AM</strong> — modula el volumen de A: trémolo rápido y bandas laterales.</p>
+<p><strong>Sync</strong> — A se reinicia con cada ciclo de B: el clásico barrido &quot;rasgado&quot;. Sync no usa profundidad: es todo o nada, el brillo lo controla la afinación de B.</p>
+<p><strong>Afinación</strong> — B en semitonos respecto de A. Intervalos enteros (12, 7, 19) suenan armónicos; otros, inarmónicos.</p>
+<p><strong>Fina</strong> — ajuste en centésimas.</p>
+<p><strong>Cantidad</strong> — cuánto modula B a A.</p>
+<h3>Voz y filtro</h3>
+<p><strong>Voz</strong></p>
+<p><strong>Unísono</strong> — cuántas copias de cada nota suenan juntas (1 a 4).</p>
+<p><strong>Detune</strong> — cuánto se desafinan entre sí esas copias: poco = grosor, mucho = coro ancho.</p>
+<p><strong>Sub</strong> — un oscilador una octava abajo, para dar cuerpo.</p>
+<p><strong>Ruido</strong> — mezcla ruido con el tono (aire, soplo, percusión).</p>
+<p><strong>Glide</strong> — portamento: cuánto tarda en deslizarse de una nota a la siguiente.</p>
+<p><strong>Filtro</strong></p>
+<p><strong>Tipo</strong> — Pasa bajos (quita agudos), Pasa altos (quita graves), Banda (deja una zona), Notch (quita una zona).</p>
+<p>La curva también se arrastra: horizontal = corte, vertical = resonancia.</p>
+<p><strong>Corte</strong> — frecuencia del filtro.</p>
+<p><strong>Reson.</strong> — realce justo en el corte; alto = silbido/&quot;wah&quot;.</p>
+<p><strong>Envolv.</strong> — cuánto abre el filtro la envolvente de filtro en cada nota. Negativo = la envolvente CIERRA el filtro en vez de abrirlo.</p>
+<p><strong>Drive</strong> — satura la entrada del filtro: más grueso y sucio.</p>
+<h3>Envolventes, LFOs y modulación</h3>
+<p><strong>Envolventes</strong></p>
+<p>Cómo evoluciona cada nota en el tiempo. Amplitud controla el volumen; Filtro controla cuánto se abre el filtro (según &quot;Envolv.&quot; en la tarjeta Filtro).</p>
+<p>Se arrastran los puntos del dibujo: la cima = ataque, el codo = decay (horizontal) y sustain (vertical), el final = release.</p>
+<p><strong>Ataque</strong> — cuánto tarda en llegar al máximo.</p>
+<p><strong>Decay</strong> — cuánto tarda en bajar hasta el sustain.</p>
+<p><strong>Sustain</strong> — el nivel mientras mantienes la nota.</p>
+<p><strong>Release</strong> — cuánto sigue sonando después de soltar.</p>
+<p><strong>LFOs</strong></p>
+<p>Dos osciladores lentos para mover cosas solas (vibrato, trémolo, filtro que respira).</p>
+<p>Los LFOs no suenan por sí solos: hay que rutearlos en la Matriz de modulación.</p>
+<p><strong>Forma</strong> — seno, triángulo, cuadrada o sierra.</p>
+<p><strong>Velocidad</strong> — en Hz (internamente en décimas: 20 = 2.0 Hz).</p>
+<p><strong>Matriz de modulación</strong></p>
+<p>3 slots: fuente → destino → cantidad. Así se conectan los LFOs y envolventes a otros parámetros.</p>
+<p><strong>Fuente</strong> — LFO 1, LFO 2, Env. amplitud, Env. filtro o Velocity (qué tan fuerte tocas).</p>
+<p><strong>Destino</strong> — Afinación, Corte del filtro, Amplitud, Profundidad de B o Ancho de pulso.</p>
+<p><strong>Cantidad</strong> — cuánto y en qué sentido (negativo = al revés).</p>
+<p>Ejemplos: LFO 1 → Afinación con poca cantidad = vibrato. Velocity → Corte = más brillante al tocar fuerte.</p>
+<h3>Mezcla</h3>
+<p>En General: Nivel de salida (con lectura del limitador), Volumen general, Volumen del motor, Granular de muestra y Limitador (Techo).</p>
+<p>En cada voz: Volumen, Paneo, Prendida, Silenciar, Octava, &quot;Igual que General&quot;, Canal MIDI y &quot;Restablecer esta voz&quot;.</p>
+<h2 id="c5">Efectos</h2>
+<h3>La pedalera</h3>
+<p><img loading="lazy" src="pedalera.jpg" alt="La pedalera" loading="lazy"></p>
+<p><strong>Pedalera</strong></p>
+<p>El círculo de cada pedal lo mete en la cadena o lo saca. El sonido los recorre en el orden en que están.</p>
+<p><strong>Doble toque en un pedal</strong> — lo abre con todos sus ajustes; el punto del dibujo se arrastra.</p>
+<p><strong>Doble toque en una perilla</strong> — la devuelve a su valor de fábrica.</p>
+<p>Los pedales apagados también se pueden ajustar, para dejarlos listos antes de prenderlos.</p>
+<p>En un teléfono en vertical los pedales se achican solos para que entren dos por fila.</p>
+<h3>Overdrive / Distorsión</h3>
+<p><strong>Overdrive / Distorsión</strong></p>
+<p>Satura el sonido: poco = calidez, mucho = distorsión.</p>
+<p><strong>Asimetría</strong> — satura distinto arriba que abajo: más cuerpo, tipo válvula.</p>
+<p><strong>Bits y Muestreo</strong> — solo en Bitcrush: cuánto se rompe la señal.</p>
+<p><strong>Corta graves</strong> — saca graves antes de saturar, para que no se embarre.</p>
+<p><strong>Salida</strong> — volumen del sonido saturado.</p>
+<h3>Compresor</h3>
+<p><strong>Compresor</strong></p>
+<p>Empareja el volumen: baja lo fuerte para que lo suave se escuche más.</p>
+<p><strong>Threshold</strong> — desde qué nivel empieza a comprimir. Bajo = comprime más fuerte.</p>
+<p><strong>Ratio</strong> — cuánto comprime lo que pasa el threshold.</p>
+<p>Empieza con Ratio y Threshold a la mitad y ajusta de ahí.</p>
+<p><strong>Codo</strong> — entra de a poco en vez de golpe.</p>
+<p><strong>Mezcla</strong> — bajo 100 % suma el sonido original (compresión paralela).</p>
+<p><strong>Omite graves</strong> — los graves dejan de disparar el compresor.</p>
+<h3>Ring Mod</h3>
+<p><strong>Ring Mod</strong></p>
+<p>Multiplica el sonido por un tono propio.</p>
+<p><strong>Frecuencia</strong> — bajas = trémolo agresivo; altas = metálico/campana.</p>
+<p><strong>Mezcla</strong> — cuánto del sonido modulado se oye.</p>
+<p><strong>Seguir la nota</strong> — el tono propio va con la nota que suena; la perilla elige la razón (×2 = octava arriba).</p>
+<p><strong>Vaivén</strong> — la frecuencia sube y baja sola.</p>
+<h3>Chorus</h3>
+<p><strong>Chorus</strong></p>
+<p>Duplica el sonido con pequeñas desafinaciones que se mueven: lo engorda y lo abre.</p>
+<p><strong>Voces</strong> — cuántas copias. Distancia — qué tan atrás van. Ancho — las abre a los lados. Tono — las oscurece.</p>
+<h3>Flanger</h3>
+<p><strong>Flanger</strong></p>
+<p>Un eco muy corto que se mueve: el barrido metálico tipo avión.</p>
+<p><strong>Manual</strong> — dónde se para el barrido. Feedback invertido — timbre hueco. Seguir el tempo — Velocidad pasa a ser una figura.</p>
+<h3>Phaser</h3>
+<p><strong>Phaser</strong></p>
+<p>Huecos en el espectro que suben y bajan: un remolino suave.</p>
+<p><strong>Etapas</strong> — más etapas, más huecos. Ancho — lo abre a los lados. Seguir el tempo — Velocidad pasa a ser una figura.</p>
+<h3>Trémolo</h3>
+<p><strong>Trémolo</strong></p>
+<p>Sube y baja el volumen solo, a la velocidad elegida.</p>
+<p><strong>Patrón de 16 pasos</strong> — dibuja el volumen con el dedo. Lado a lado — el sonido se pasea entre izquierda y derecha.</p>
+<h3>Ecualizador</h3>
+<p><strong>Ecualizador paramétrico</strong></p>
+<p>Sube o baja zonas del sonido. Va al final de la pedalera, justo antes del delay y la reverb.</p>
+<p>Detrás de la curva se ve en azul lo que está sonando ahora (la salida de la app completa), así se nota qué zona conviene tocar.</p>
+<p><strong>Puntos</strong> — arrastra un punto: horizontal = frecuencia, vertical = ganancia. Tocar un punto lo elige; arrastrar lejos de los puntos desplaza el panel.</p>
+<p><strong>+ banda</strong> — agrega una banda en el hueco más grande (hasta 6). – quitar apaga la elegida.</p>
+<p><strong>plano</strong> — deja todas las ganancias en 0 dB.</p>
+<p><strong>Tipo</strong> — Campana (una zona alrededor de la frecuencia), Graves / Agudos (todo lo que está por debajo / por encima), Notch (quita una franja angosta).</p>
+<p><strong>Q</strong> — ancho de la campana: bajo = ancha y suave, alto = angosta y quirúrgica.</p>
+<p><strong>Corte graves / agudos</strong> — filtros que sacan todo lo que está por debajo / por encima de su frecuencia. 12 dB es suave, 24 dB es un corte firme.</p>
+<h3>Granular</h3>
+<p><strong>Granular</strong></p>
+<p>Graba sin parar lo que tocas y lo vuelve a tocar en pedacitos (granos). Tiene que haber sonado algo antes.</p>
+<p><strong>Modo</strong> — Al azar: granos de cualquier nota de los últimos dos compases. Reordenar: las últimas notas en ciclo, casi todas al revés; suenan bajito mientras tocas y aparecen cuando paras. Eco: repite lo de un instante atrás, apagándose. Nube: el doble de granos, al revés, muchos una octava arriba.</p>
+<p><strong>Congelar</strong> — deja de grabar y sigue jugando con lo último que atrapó, aunque dejes de tocar.</p>
+<p><strong>Seguir el tempo</strong> — prendido, Largo y Cada cuánto van en figuras al BPM global; apagado, en milisegundos.</p>
+<p><strong>Largo</strong> — cuánto dura cada pedacito. Cada cuánto — cada cuánto sale uno nuevo.</p>
+<p><strong>Tono</strong> — sube o baja los granos, en semitonos.</p>
+<p><strong>Afinar a la escala</strong> — prendido, los cambios de tono son los que calzan con la escala elegida; apagado, cualquiera.</p>
+<p><strong>Caos</strong> — aleja de dónde lee, acorta granos y desordena. En todos los modos, parte de los granos salta una octava arriba o abajo, aun con Caos en 0.</p>
+<p><strong>Largo del loop</strong> — de cuántos compases de lo tocado salen los granos.</p>
+<p><strong>Punto de lectura</strong> — desfasa la lectura; solo en Eco y Nube.</p>
+<p><strong>Saltos de octava</strong> — cuántos granos saltan una octava. Dirección — hacia abajo, arriba o ambas.</p>
+<p><strong>Filtro</strong> — bajo 50 % quita agudos, sobre 50 % quita graves.</p>
+<p><strong>Mezcla</strong> — a la mitad suenan enteros lo original y los granos; al máximo, solo los granos.</p>
+<h3>Delay</h3>
+<p><strong>Delay</strong></p>
+<p>Repeticiones del sonido (eco). Tiempo = distancia entre repeticiones; realimentación = cuántas repeticiones.</p>
+<p><strong>Corta graves y Oscurecer</strong> — cada eco sale más delgado o más opaco.</p>
+<p><strong>Ondular</strong> — tambaleo de cinta. Ducking — los ecos se apartan mientras tocas.</p>
+<p><strong>Congelar</strong> — los ecos se quedan repitiendo y lo nuevo no entra.</p>
+<h3>Reverb</h3>
+<p><strong>Reverb</strong></p>
+<p>Simula un espacio: de una pieza chica a una catedral. Mezcla = cuánto espacio se oye.</p>
+<p><strong>Tamaño</strong> — largo de los rebotes. Predelay — espera antes de la cola. Brillo — cuánto duran los agudos.</p>
+<p><strong>Movimiento</strong> — la cola ondula. Shimmer — le suma octavas arriba. Ducking — se aparta mientras tocas.</p>
+<p><strong>Congelar</strong> — la cola se queda sonando.</p>
+<h2 id="c6">Visual</h2>
+<h3>La ventana Visual</h3>
+<p><img loading="lazy" src="visual.jpg" alt="La ventana Visual" loading="lazy"></p>
+<p>Cambia solo lo que se ve, con ajustes distintos en cada modo: estilo, colores, brillo, tamaños, estela, fondo y efectos como desenfoque o glitch.</p>
+<p>Algunos modos usan un motor de dibujo sin ajustes; la ventana lo avisa.</p>
+<h3>Temas de la interfaz</h3>
+<p>En Ajustes, &quot;Tema de la interfaz&quot; cambia los colores y formas de botones y paneles. No cambia los visuales de los modos.</p>
+<p>Puedes elegir un tema, editar cada campo (se aplica al momento) e importar o exportar temas como archivo.</p>
+<h2 id="c7">Grabación</h2>
+<h3>Grabar video o audio</h3>
+<p>El botón &quot;● REC&quot; está arriba a la derecha, bajo &quot;Ajustes&quot;. Elige qué grabar y toca &quot;Grabar&quot;.</p>
+<p><img loading="lazy" src="grabar.jpg" alt="Las opciones de grabación" loading="lazy"></p>
+<ul><li><strong>Mientras graba</strong> — el botón muestra el tiempo en rojo. Tócalo para terminar.</li><li><strong>Si sales de la app</strong> — la grabación se detiene y se guarda. Girar el teléfono no la corta.</li><li>Lumen recuerda lo que elegiste para la próxima vez.</li></ul>
+<h3>Qué grabar</h3>
+<p><strong>Pantalla</strong> — todo lo que ves, con botones y ventanas. Android pide permiso cada vez.</p>
+<p><strong>Solo visuales</strong> — el dibujo y el sonido, sin botones.</p>
+<p><strong>Visuales + cartel</strong> — como &quot;Solo visuales&quot;, con un texto encima que solo aparece en el video.</p>
+<p><strong>Solo audio</strong> — el sonido, sin video.</p>
+<h3>Opciones de video</h3>
+<p><strong>Cuadros por segundo</strong> — 30 o 60.</p>
+<p><strong>Forma</strong> — en los modos de visuales: la de la pantalla, 9:16, 1:1 o 16:9, recortando desde el centro.</p>
+<p><strong>El cartel muestra</strong> — &quot;Lo que se mueve&quot; (el control que estás cambiando y su valor), &quot;Escala y BPM&quot; y &quot;Nombre del modo&quot;.</p>
+<p><strong>Posición</strong> — el cartel arriba o abajo.</p>
+<p><strong>Cuánto dura</strong> — de 1 a 4 segundos para &quot;Lo que se mueve&quot;.</p>
+<h3>Dónde queda</h3>
+<ul><li><strong>Video</strong> — MP4 en la carpeta Movies/Lumen.</li><li><strong>Solo audio</strong> — WAV en la carpeta Music/Lumen.</li><li><strong>En Android 8 y 9</strong> — al terminar se abre &quot;Compartir&quot; para que elijas dónde guardarla.</li></ul>
+<p>Se graba el sonido de Lumen, no el micrófono.</p>
+<h2 id="c8">MIDI y conexiones</h2>
+<h3>La ventana MIDI</h3>
+<p><img loading="lazy" src="midi.jpg" alt="La ventana MIDI" loading="lazy"></p>
+<p><strong>Entrada MIDI</strong> — por USB (con adaptador OTG) se conecta sola; para Bluetooth usa &quot;Buscar controlador Bluetooth&quot; y luego &quot;Conectar&quot;. El pedal de sostenido congela notas.</p>
+<p><strong>Salida MIDI</strong> — Lumen puede tocar otros instrumentos. &quot;Silenciar sonido interno al conectar&quot; evita oír doble. Bordón manda MPE.</p>
+<h3>Tocar con un teclado</h3>
+<p>Activa &quot;Notas activas&quot;. Cada modo responde distinto: Bordón crea un cuerpo por nota, Deriva un grano fantasma, Cuadros y Células sostienen el acorde, y los demás mueven la tónica y la octava.</p>
+<h3>Mapear perillas (MIDI Learn)</h3>
+<ul><li>Activa &quot;Modo de mapeo&quot;: aparece un cuadrito junto a cada control.</li><li>Toca el cuadrito y mueve una perilla de tu controlador.</li><li>Toca uno ya mapeado (✓ verde) para quitarlo.</li><li>En &quot;Mapeos activos&quot; puedes borrar uno (✕) o todos.</li></ul>
+<p>También se pueden mapear los controles de la barra de arriba y cada opción de las listas.</p>
+<h3>Con las otras apps</h3>
+<p>En la ventana MIDI, &quot;Con las otras apps&quot;:</p>
+<ul><li><strong>Seguir el tempo de AnamorfDrums</strong> — tempo y fase, con &quot;Ajuste fino de sincronía&quot; si llega un poco antes o después.</li><li>Escala compartida con las otras apps.</li><li><strong>Momentos de AnamorfDrums</strong> — la pantalla reacciona al empezar, cada tantos compases o con los platillos.</li></ul>
+<h3>Conectar con el PC</h3>
+<p>El botón &quot;Conectar&quot; de arriba muestra el estado y permite probar, silenciar todo o desconectar.</p>
+<p><img loading="lazy" src="conectar.jpg" alt="La ventana Conectar" loading="lazy"></p>
+<ul><li><strong>Con el PC</strong> — por WiFi, Bluetooth o USB, con MidiHub abierto en el computador.</li><li><strong>Más opciones</strong> — escribir la IP del PC a mano, o varios destinos.</li><li><strong>Ecosistema</strong> — enlazar con las otras apps Anamorf.</li></ul>
+<p>Android puede pedir el permiso &quot;Dispositivos cercanos&quot;: acéptalo para que encuentre los equipos.</p>
+<h2 id="c9">Ajustes</h2>
+<h3>Audio</h3>
+<p><img loading="lazy" src="ajustes.jpg" alt="La pantalla de Ajustes" loading="lazy"></p>
+<p><strong>Salida actual</strong> — datos del audio en uso.</p>
+<p><strong>Frecuencia de muestreo</strong> — Automática, 44100 o 48000. Cambiarla corta el audio medio segundo.</p>
+<p><strong>Dispositivo de salida</strong> — para forzar una salida si el teléfono elige otra.</p>
+<h3>Rendimiento</h3>
+<p><strong>Prioridad en vivo</strong> — cierra procesos en segundo plano de otras apps.</p>
+<p><strong>Modo liviano</strong> — apaga el Motor avanzado.</p>
+<p><strong>Proteger voces de fondo</strong> — que las notas de fondo no se corten.</p>
+<p><strong>Modo estable</strong> — más margen de audio contra cortes, a cambio de un poco más de retardo.</p>
+<p><strong>Calidad gráfica</strong> — bájala si la imagen va lenta o el sonido se corta.</p>
+<h3>Controles</h3>
+<p>Cómo se arrastran perillas y barras: ↔↕ Ambas (de fábrica), ↔ Horizontal o ↗ Diagonal. Con &quot;Ambas&quot;, en una barra un arrastre vertical rápido mueve la lista; para ajustarla en vertical deja el dedo quieto hasta que vibre. Doble toque en cualquier control vuelve al valor de fábrica.</p>
+<h3>Calibración de audio</h3>
+<p>Mide cuánto aguanta tu teléfono y ajusta los límites. Dura unos 20 segundos en silencio; hazla con el equipo frío.</p>
+<h3>Reportar un problema</h3>
+<p>El botón &quot;Reportar un problema&quot;, arriba en Ajustes, prepara un reporte para enviar.</p>
+<h2 id="c10">Problemas comunes</h2>
+<h3>No suena nada</h3>
+<ul><li>Sube el volumen multimedia del teléfono.</li><li>Revisa el Volumen general en Sonido ▸ Mezcla, y que la voz no esté silenciada o en Solo otra.</li><li>Si dice &quot;sonido interno silenciado&quot;, hay salida MIDI conectada: desactiva &quot;Silenciar sonido interno al conectar&quot; en MIDI.</li><li>En Ajustes elige el dispositivo de salida correcto.</li></ul>
+<h3>Se escuchan cortes o distorsión</h3>
+<ul><li>Prende &quot;Modo estable&quot; en Ajustes y haz la Calibración de audio.</li><li>Baja la Calidad gráfica o prende &quot;Modo liviano&quot;.</li><li>Si el medidor está en rojo, baja el volumen.</li><li>Grabar o usar el espejo al PC exige más al teléfono y puede causar cortes. Para grabar, prueba &quot;Solo visuales&quot; o 30 cuadros por segundo.</li></ul>
+<h3>No encuentra el PC</h3>
+<ul><li>Abre MidiHub en el computador.</li><li>Teléfono y PC en la misma red (no la de invitados).</li><li>Permite la app en el firewall de Windows.</li><li>Prueba escribir la IP en &quot;Más opciones&quot;, o usa USB.</li></ul>
+<h3>El teclado MIDI no responde</h3>
+<ul><li>Con cable, usa un adaptador OTG y vuelve a conectarlo.</li><li>Por Bluetooth, conéctalo desde la ventana MIDI de Lumen, no desde los ajustes del teléfono.</li><li>Revisa que &quot;Notas activas&quot; esté prendido.</li></ul>
+<h3>Perdí mis ajustes</h3>
+<p>Guarda lo que te guste como escena (ajustes del modo) o preset (timbre), y exporta las escenas a un archivo. Al salir usa &quot;Guardar y salir&quot;.</p>
 </main>
 <footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
 </body>

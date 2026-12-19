@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primeros pasos · Receiver · anamorf</title>
+<title>Guía del Receiver · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía del Receiver · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b10}
@@ -12,7 +19,8 @@ a{color:var(--acento,#8cb4ff)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 header.sup{border-bottom:1px solid #22222c}
-header.sup .marca{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ee;text-decoration:none;margin-right:auto}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
 header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
 header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
 footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
@@ -21,6 +29,8 @@ main.ancho{max-width:1000px}
 h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
 h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
 h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
 p,ul,ol,table{margin-bottom:14px}
 ul,ol{padding-left:1.4em}
 li{margin-bottom:4px}
@@ -66,11 +76,39 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<header class="sup"><a class="marca" href="../../index.html">anamorf</a>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 602 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z"/><path d="M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z"/><path d="M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z"/><path d="M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z"/><path d="M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z"/><path d="M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z"/><path d="M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z"/><path d="M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z"/><path d="M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z"/><path d="M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z"/><path d="M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z"/><path d="M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z"/><path d="M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z"/><path d="M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z"/><path d="M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z"/><path d="M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"/></svg></a>
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
-<h1>Primeros pasos</h1>
-<p>[Esta guía está por escribir: cómo abrir Receiver y hacer sonar lo primero.]</p>
+<h1>Guía del Receiver</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Qué instala</a></li><li><a href="#c2">Instalar</a></li><li><a href="#c3">Conectar el teléfono o la tablet</a></li><li><a href="#c4">Por wifi</a></li><li><a href="#c5">Por cable con anclaje USB</a></li><li><a href="#c6">Por cable con adb</a></li><li><a href="#c7">Grabar</a></li><li><a href="#c8">Tempo y retraso</a></li><li><a href="#c9">Problemas frecuentes</a></li></ul></nav>
+<h2 id="c1">Qué instala</h2>
+<p>El instalador trae el mismo receptor en dos formas:</p>
+<ul><li><strong>Plugin VST3</strong> — se carga dentro de tu DAW (el programa donde produces: Ableton Live, Reaper u otro compatible con VST3 de 64 bits). Cada app, o cada parte de una app, entra en su propia pista y puedes grabarla. Queda en C:\Program Files\Common Files\VST3.</li><li><strong>Versión standalone</strong> — un programa aparte que se abre desde el menú Inicio, sin DAW. Sirve para escuchar las apps en los parlantes del computador o probar la conexión. Queda en C:\Program Files\Anamorf Receiver.</li></ul>
+<h2 id="c2">Instalar</h2>
+<ol><li>Cierra tu DAW. Si tiene el plugin cargado, Windows no deja reemplazarlo.</li><li>Descarga el instalador y ábrelo. Windows pedirá permiso de administrador, porque los plugins VST3 van en una carpeta del sistema.</li><li>Si aparece &quot;Windows protegió su PC&quot;, toca <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el instalador todavía no tiene una firma de pago.</li><li>Abre tu DAW y busca <strong>Anamorf Receiver</strong> entre los plugins VST3. Si no aparece, vuelve a escanear los plugins.</li></ol>
+<p>En Ableton Live, el escaneo está en <strong>Opciones → Preferencias → Plug-Ins</strong>: activa las carpetas VST3 del sistema y vuelve a explorar.</p>
+<p>Para quitarlo, usa <strong>Configuración → Aplicaciones</strong> de Windows.</p>
+<h2 id="c3">Conectar el teléfono o la tablet</h2>
+<p>Hay tres formas. Basta con una:</p>
+<ul><li><strong>Wifi</strong> — la más simple: no hay que activar nada en el teléfono. Depende de tu red, así que puede tener más retraso o cortes.</li><li><strong>Cable con anclaje USB</strong> — estable y sin instalar nada más en el computador. Es la recomendada para tocar y grabar.</li><li><strong>Cable con adb</strong> — también por cable, para equipos que no traen anclaje USB (pasa en algunas tablets sin chip). Hay que instalar una herramienta gratuita de Google.</li></ul>
+<p>Después, en las tres:</p>
+<ol><li>Abre la app en el teléfono o la tablet.</li><li>Carga el Receiver en una pista de instrumento de tu DAW, o abre la versión standalone.</li><li>En <strong>Conexión</strong> elige <strong>Cable USB</strong> o <strong>Wifi</strong>. Viene en Cable USB, no cambia sola y vale para todas las pistas.</li><li>Elige la app en la lista. Si manda partes separadas, elige cuál recibe esa pista.</li></ol>
+<h2 id="c4">Por wifi</h2>
+<ol><li>Conecta el teléfono y el computador a la misma red. No sirve una red de invitados.</li><li>En el Receiver, deja <strong>Conexión</strong> en <strong>Wifi</strong>.</li><li>Si Windows pregunta por el firewall, permite el acceso.</li></ol>
+<h2 id="c5">Por cable con anclaje USB</h2>
+<ol><li>Conecta el teléfono al computador con un cable que transmita datos (algunos solo cargan).</li><li>En el teléfono, busca <strong>Anclaje USB</strong> o <strong>Compartir internet por USB</strong> en los ajustes de red, dentro de <strong>Zona wifi y anclaje</strong> o un nombre parecido, y actívalo.</li><li>En el Receiver, deja <strong>Conexión</strong> en <strong>Cable USB</strong>.</li><li>Si Windows pregunta por el firewall, permite el acceso en redes privadas y públicas.</li></ol>
+<p>Con el anclaje activo, el computador puede usar los datos móviles del teléfono. Si no quieres gastarlos, apágalos mientras tocas.</p>
+<h2 id="c6">Por cable con adb</h2>
+<p>adb es la herramienta oficial de Google para que un computador hable con un Android por cable. Se prepara una sola vez. Si ya usas Android Studio, salta al paso 4.</p>
+<ol><li>Descarga <strong>SDK Platform-Tools for Windows</strong> desde <a href="https://developer.android.com/tools/releases/platform-tools">la página de Google</a>.</li><li>Abre el Explorador de archivos, escribe <strong>%LOCALAPPDATA%</strong> en la barra de direcciones y crea ahí la carpeta <strong>Android</strong> y, dentro, la carpeta <strong>Sdk</strong>.</li><li>Descomprime la descarga en <strong>Sdk</strong>. El archivo tiene que quedar en Android\Sdk\platform-tools\adb.exe. Reinicia el DAW o la versión standalone.</li><li>En el teléfono, abre <strong>Ajustes → Acerca del teléfono</strong> y toca siete veces <strong>Número de compilación</strong>. Aparecerán las <strong>Opciones de desarrollador</strong>.</li><li>Entra en <strong>Opciones de desarrollador</strong> y activa <strong>Depuración USB</strong>.</li><li>Conecta el cable y acepta el aviso <strong>¿Permitir depuración USB?</strong> en la pantalla del teléfono.</li><li>En el Receiver, deja <strong>Conexión</strong> en <strong>Cable USB</strong>. El resto es automático: no hay que escribir comandos.</li></ol>
+<p>La depuración USB da al computador autorizado acceso amplio al teléfono. Acéptala solo en tu computador y apágala cuando no la uses.</p>
+<h2 id="c7">Grabar</h2>
+<p>El Receiver tiene una segunda salida (3/4) llamada <strong>Para grabar</strong>.</p>
+<ol><li>Crea una pista de audio.</li><li>En su entrada elige la pista del Receiver y, abajo, <strong>Para grabar</strong>.</li><li>Para no escuchar doble, apaga <strong>Escuchar</strong> en el Receiver: la salida para grabar sigue mandando el audio.</li></ol>
+<h2 id="c8">Tempo y retraso</h2>
+<p>Las apps pueden seguir el tempo de tu proyecto. El plugin mide el retraso y les manda el reloj adelantado para que caigan a tiempo. Si aun así las oyes tarde o temprano, ajusta el adelanto: en positivo, las apps tocan antes.</p>
+<h2 id="c9">Problemas frecuentes</h2>
+<ul><li><strong>No aparece la app</strong> — ábrela en el teléfono, revisa que la conexión elegida sea la correcta y, por wifi, que no sea una red de invitados.</li><li><strong>Windows pregunta por el firewall</strong> — permite el acceso en redes privadas y públicas: Windows suele tratar el cable USB como red pública.</li><li><strong>Dice que adb no está instalado</strong> — solo importa si vas a conectar con adb. Por wifi o con anclaje USB puedes ignorarlo. Si lo instalaste, revisa la carpeta del paso 3.</li><li><strong>Pide aceptar el permiso de depuración USB</strong> — desbloquea el teléfono y acepta el aviso. Si no sale, desconecta y vuelve a conectar el cable.</li><li><strong>Hay cortes</strong> — sube el buffer o usa el cable.</li><li><strong>Suena bajo</strong> — el volumen viene en −9 dB a propósito; súbelo en el plugin.</li></ul>
 </main>
 <footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
 </body>

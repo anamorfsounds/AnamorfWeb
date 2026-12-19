@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Primeros pasos · MIDI Controller Builder · anamorf</title>
+<title>Guía de MidiController Builder · MIDI Controller Builder · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía de MidiController Builder · MIDI Controller Builder · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b10}
@@ -12,7 +19,8 @@ a{color:var(--acento,#8cb4ff)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
 header.sup{border-bottom:1px solid #22222c}
-header.sup .marca{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e6e6ee;text-decoration:none;margin-right:auto}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
 header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
 header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
 footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
@@ -21,6 +29,8 @@ main.ancho{max-width:1000px}
 h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
 h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
 h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
 p,ul,ol,table{margin-bottom:14px}
 ul,ol{padding-left:1.4em}
 li{margin-bottom:4px}
@@ -66,11 +76,86 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 </style>
 </head>
 <body>
-<header class="sup"><a class="marca" href="../../index.html">anamorf</a>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 602 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M138.95 20.00 L149.75 20.00 L149.75 120.00 L138.95 120.00 Z"/><path d="M190.15 20.00 L200.95 20.00 L200.95 120.00 L190.15 120.00 Z"/><path d="M138.95 20.00 L153.53 20.00 L200.95 120.00 L186.37 120.00 Z"/><path d="M269.66 120.00 L265.19 120.00 L213.95 20.00 L225.63 20.00 L267.43 101.57 L272.89 90.92 L280.61 98.64 Z"/><path d="M284.39 91.25 L276.67 83.53 L309.23 20.00 L320.90 20.00 Z"/><path d="M332.90 20.00 L343.70 20.00 L343.70 120.00 L332.90 120.00 Z"/><path d="M400.10 20.00 L410.90 20.00 L410.90 120.00 L400.10 120.00 Z"/><path d="M332.90 20.00 L346.94 20.00 L378.92 84.00 L364.88 84.00 Z"/><path d="M410.90 20.00 L396.86 20.00 L364.88 84.00 L378.92 84.00 Z"/><path d="M423.90 31.00 L424.04 29.28 L424.44 27.60 L425.10 26.01 L426.00 24.53 L427.13 23.22 L428.44 22.10 L429.91 21.20 L431.50 20.54 L433.18 20.14 L434.90 20.00 L474.90 20.00 L476.62 20.14 L478.30 20.54 L479.90 21.20 L481.37 22.10 L482.68 23.22 L483.80 24.53 L484.70 26.01 L485.36 27.60 L485.77 29.28 L485.90 31.00 L485.90 109.00 L485.77 110.72 L485.36 112.40 L484.70 113.99 L483.80 115.47 L482.68 116.78 L481.37 117.90 L479.90 118.80 L478.30 119.46 L476.62 119.86 L474.90 120.00 L434.90 120.00 L433.18 119.86 L431.50 119.46 L429.91 118.80 L428.44 117.90 L427.13 116.78 L426.00 115.47 L425.10 113.99 L424.44 112.40 L424.04 110.72 L423.90 109.00 Z M434.70 33.80 L434.74 33.33 L434.85 32.87 L435.03 32.44 L435.28 32.04 L435.58 31.68 L435.94 31.37 L436.34 31.13 L436.78 30.95 L437.23 30.84 L437.70 30.80 L472.10 30.80 L472.57 30.84 L473.03 30.95 L473.47 31.13 L473.87 31.37 L474.22 31.68 L474.53 32.04 L474.78 32.44 L474.96 32.87 L475.07 33.33 L475.10 33.80 L475.10 106.20 L475.07 106.67 L474.96 107.13 L474.78 107.56 L474.53 107.96 L474.22 108.32 L473.87 108.63 L473.47 108.87 L473.03 109.05 L472.57 109.16 L472.10 109.20 L437.70 109.20 L437.23 109.16 L436.78 109.05 L436.34 108.87 L435.94 108.63 L435.58 108.32 L435.28 107.96 L435.03 107.56 L434.85 107.13 L434.74 106.67 L434.70 106.20 Z"/><path d="M498.90 20.00 L509.70 20.00 L509.70 120.00 L498.90 120.00 Z"/><path d="M498.90 20.00 L547.90 20.00 L549.62 20.14 L551.30 20.54 L552.90 21.20 L554.37 22.10 L555.68 23.22 L556.80 24.53 L557.70 26.01 L558.36 27.60 L558.77 29.28 L558.90 31.00 L558.90 65.00 L558.77 66.72 L558.36 68.40 L557.70 69.99 L556.80 71.47 L555.68 72.78 L554.37 73.90 L552.90 74.80 L551.30 75.46 L549.62 75.86 L547.90 76.00 L498.90 76.00 Z M509.70 30.80 L545.10 30.80 L545.57 30.84 L546.03 30.95 L546.47 31.13 L546.87 31.37 L547.22 31.68 L547.53 32.04 L547.78 32.44 L547.96 32.87 L548.07 33.33 L548.10 33.80 L548.10 62.20 L548.07 62.67 L547.96 63.13 L547.78 63.56 L547.53 63.96 L547.22 64.32 L546.87 64.63 L546.47 64.87 L546.03 65.05 L545.57 65.16 L545.10 65.20 L509.70 65.20 Z"/><path d="M527.70 65.20 L541.74 65.20 L558.90 120.00 L544.86 120.00 Z"/><path d="M571.90 20.00 L582.70 20.00 L582.70 120.00 L571.90 120.00 Z"/><path d="M571.90 20.00 L621.90 20.00 L621.90 30.80 L571.90 30.80 Z"/><path d="M571.90 65.00 L612.90 65.00 L612.90 75.80 L571.90 75.80 Z"/></svg></a>
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
-<h1>Primeros pasos</h1>
-<p>[Esta guía está por escribir: cómo abrir MIDI Controller Builder y hacer sonar lo primero.]</p>
+<h1>Guía de MidiController Builder</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Empezar</a></li><li><a href="#c2">Controles</a></li><li><a href="#c3">Movimiento automático</a></li><li><a href="#c4">Más</a></li></ul></nav>
+<h2 id="c1">Empezar</h2>
+<h3>Qué es MidiControllerBuilder</h3>
+<p>Un constructor de superficies MIDI: pones perillas, faders, pads, un joystick o un piano en la pantalla, cada uno manda mensajes MIDI a tu programa de música (Ableton, un sintetizador, etc.), y lo tocas con los dedos.</p>
+<p><img loading="lazy" src="editor.jpg" alt="El editor" loading="lazy"></p>
+<ul><li><strong>Control</strong> — cada pieza de la superficie.</li><li><strong>Página</strong> — una pantalla de controles; puedes tener varias.</li><li><strong>Preset</strong> — una superficie guardada.</li></ul>
+<h3>Primeros pasos</h3>
+<ul><li>Arrastra un control desde la paleta hasta el lienzo.</li><li>Tócalo una vez: se abre su ventana de ajustes.</li><li>En «Salida MIDI» elige tipo, canal y número, o pulsa «Aprender» y mueve ese parámetro en tu programa.</li><li>Elige el destino con «Conectar».</li><li>Pulsa Play y tócalo.</li></ul>
+<h3>Modo Editar y modo Play</h3>
+<ul><li><strong>Editar</strong> — mueves, redimensionas y configuras controles. Mantén apretado el fondo para ver el menú rápido.</li><li><strong>Play</strong> — solo la superficie, lista para tocar. «Editar» vuelve atrás.</li><li>Con 2 o 3 dedos en el editor se deshace y rehace.</li></ul>
+<h2 id="c2">Controles</h2>
+<h3>La paleta</h3>
+<p><img loading="lazy" src="paleta.jpg" alt="La paleta de controles" loading="lazy"></p>
+<p><strong>Controles</strong></p>
+<p>La paleta de piezas que puedes poner en tu superficie: perilla, faders, botón, interruptor, pad, encoder, pad XY, joystick, etiqueta, piano y acción. Arrastra una hasta el lienzo. El triángulo la pliega para dejar más espacio.</p>
+<ul><li><strong>Perilla y Encoder</strong> — giran o se arrastran; el encoder da vueltas sin fin.</li><li><strong>Fader vertical / horizontal</strong> — deslizador.</li><li><strong>Botón</strong> — manda mientras lo mantienes; Interruptor — alterna.</li><li><strong>Pad</strong> — un botón grande, ideal para notas.</li><li><strong>Pad XY y Joystick</strong> — dos ejes a la vez.</li><li><strong>Etiqueta</strong> — solo texto, para rotular.</li><li><strong>Piano</strong> — teclado tocable.</li><li><strong>Acción</strong> — hace algo en la app, no manda MIDI.</li></ul>
+<h3>Ajustes de un control</h3>
+<p><img loading="lazy" src="inspector.jpg" alt="Ajustes del control" loading="lazy"></p>
+<p><strong>Ajustes del control</strong></p>
+<p>Aquí cambias todo lo del control que tocaste: nombre, color, qué mensaje MIDI manda y cómo se comporta. Se mueve solo junto al control; la esquina azul cambia su tamaño.</p>
+<p><strong>Color</strong></p>
+<p>Color del control. «Auto» usa el del tema. Un color distinto ayuda a reconocer cada control sin leer su nombre.</p>
+<p><strong>Salida MIDI</strong></p>
+<p>El mensaje que manda el control. Tipo: CC (perilla de un parámetro), Note (tecla), etc. Channel: canal MIDI 1–16. Number: el número del CC o de la nota. «Aprender» escucha el próximo mensaje que mande tu programa y copia sus datos.</p>
+<p><strong>Cuantizado</strong></p>
+<p>Hace que el control salte entre niveles fijos en vez de moverse de forma continua. Útil para elegir entre pocas opciones (por ejemplo 4 variaciones).</p>
+<p><strong>Sensibilidad</strong></p>
+<p>Cuánto tienes que arrastrar para recorrer todo el rango. Más sensibilidad = más rápido y menos preciso; menos = más fino.</p>
+<p><strong>Feedback</strong></p>
+<p>Si tu programa devuelve el valor del parámetro, el control se mueve solo para mostrarlo. Útil cuando cambias algo en el computador.</p>
+<h3>Selección múltiple</h3>
+<p><img loading="lazy" src="seleccion.jpg" alt="Cuatro controles marcados" loading="lazy"></p>
+<p><img loading="lazy" src="color.jpg" alt="Cambiar el color de varios a la vez" loading="lazy"></p>
+<p><strong>Selección múltiple</strong></p>
+<p>Marca varios controles tocándolos y muévelos, cópialos, aliínealos o cámbiales el color todos a la vez.</p>
+<p><strong>Más acciones</strong></p>
+<p>Cambiar el color del grupo, seleccionar todo, alinear, repartir con espacios iguales u ordenar en fila, columna o cuadrícula. Piden marcar 2 o 3 controles como mínimo.</p>
+<h2 id="c3">Movimiento automático</h2>
+<h3>Randomizer</h3>
+<p><img loading="lazy" src="randomizer.jpg" alt="Randomizer en un control" loading="lazy"></p>
+<p><strong>Randomizer</strong></p>
+<p>Mueve el control solo, siguiendo un patrón, para que tu música cambie sin que toques nada. Actívalo con el interruptor.</p>
+<p><strong>Modo</strong></p>
+<p>Azar: salta a valores al azar. Deriva: se desplaza de a poco hacia un lado y otro. LFO: sube y baja con una onda regular. Notas: elige notas de una escala.</p>
+<p><strong>Forma</strong></p>
+<p>La forma de la onda del LFO: seno (suave), triángulo, sierra (sube y cae de golpe) o cuadrada (salta entre dos valores).</p>
+<p><strong>Duración del ciclo</strong></p>
+<p>Cuántos tiempos (negras) tarda el LFO en dar una vuelta completa. Más tiempos = movimiento más lento.</p>
+<p><strong>Cuantización</strong></p>
+<p>Cada cuánto cambia el valor, medido en figuras musicales (1/4, 1/8, 1/16…). Sigue el tempo del proyecto.</p>
+<p><strong>Escala</strong></p>
+<p>Las notas permitidas. El randomizer o el piano solo usarán notas de esta escala, así nada suena desafinado.</p>
+<p><strong>Tonalidad</strong></p>
+<p>La nota de partida de la escala (la tónica).</p>
+<p><strong>Tempo</strong></p>
+<p>Velocidad de los randomizers, en pulsos por minuto. Es del proyecto: vale para todos los controles. Con «sincronizar con el clock» sigue el tempo de tu programa.</p>
+<h3>Acciones</h3>
+<p><strong>Acción</strong></p>
+<p>Una acción no manda MIDI: hace algo en la propia app al tocarla (prender randomizers, cambiar de página, mutar valores al azar).</p>
+<ul><li><strong>Randomizer</strong> — prende o apaga los randomizers de la página.</li><li>Página siguiente / anterior / ir a página — navega.</li><li><strong>Mutar</strong> — cambia los valores un poco al azar; Azar total — los cambia todos.</li></ul>
+<h2 id="c4">Más</h2>
+<h3>Páginas y destinos</h3>
+<p>Cada página puede mandar su MIDI a un destino distinto: así una página puede tocar un sintetizador y otra, la mezcla. La pestaña «+» agrega una página; mantén apretada una para renombrarla o borrarla.</p>
+<h3>Conectar</h3>
+<p><img loading="lazy" src="conectar.jpg" alt="Conectar" loading="lazy"></p>
+<ul><li><strong>Wifi</strong> — a tu computador, con el receptor de Anamorf.</li><li><strong>USB</strong> — como teclado para otro dispositivo, o conectando un equipo MIDI por OTG.</li><li><strong>Bluetooth</strong> — como dispositivo BLE MIDI.</li></ul>
+<h3>Presets</h3>
+<p><img loading="lazy" src="presets.jpg" alt="Presets" loading="lazy"></p>
+<p><strong>Presets</strong></p>
+<p>Superficies completas guardadas en el teléfono. Cargar reemplaza lo que tienes ahora, así que si quieres conservarlo usa antes «Guardar actual».</p>
+<h3>Piano</h3>
+<p><strong>Piano</strong></p>
+<p>Teclado tocable. Eliges cuántas octavas muestra y el pedal: «Hold» mantiene las notas mientras el dedo esté apoyado; «Sustain» las deja sonando.</p>
+<h3>Valor visible</h3>
+<p><strong>Valor visible al tocar</strong></p>
+<p>Muestra el valor real del parámetro (por ejemplo 440 Hz) mientras mueves el control, en vez de 0–127. Pon el rango que mapeaste en tu programa.</p>
 </main>
 <footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
 </body>
