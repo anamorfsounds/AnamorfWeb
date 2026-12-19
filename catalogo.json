@@ -72,9 +72,9 @@
    "nombre": "LaunchpadSuite",
    "descripcion": "Entorno de interpretación y experimentación MIDI inspirado en las posibilidades de los controladores Novation Launchpad modernos. Incluye modos de escalas, secuenciadores, generadores de acordes, armonizadores y más. Funciona de manera independiente o conectado a controladores Launchpad MK1 y S.",
    "color": "#FF59B3",
-   "version": "1.3",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/launchpadsuite-v1.3/LaunchpadSuite.apk",
-   "cambios": "Tonalidad con afinación | Textos con mejor contraste",
+   "version": "1.4",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/launchpadsuite-v1.4/LaunchpadSuite.apk",
+   "cambios": "Grabación de video y audio | Ayuda «?» en todas las ventanas",
    "pagina": "proyectos/launchpadsuite/index.html",
    "mb": 27,
    "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"
