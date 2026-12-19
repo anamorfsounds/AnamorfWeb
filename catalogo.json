@@ -7,9 +7,9 @@
    "nombre": "Anamorf Drums",
    "descripcion": "Secuenciador generativo de baterías que explora distintos estilos y patrones rítmicos, desde techno y breakbeat hasta ritmos latinoamericanos. Carga tus propios samples y experimenta con nuevas combinaciones.",
    "color": "#EDEDED",
-   "version": "0.2.1",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/drums-v0.2.1/AnamorfDrums.apk",
-   "cambios": "Lista de paquetes de sonidos más confiable",
+   "version": "0.3",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/drums-v0.3/AnamorfDrums.apk",
+   "cambios": "Grabación de video y audio",
    "pagina": "proyectos/drums/index.html",
    "mb": 36,
    "ayuda": "proyectos/drums/ayuda-primeros-pasos.html"
