@@ -46,9 +46,9 @@
    "nombre": "Asterismo",
    "descripcion": "Secuenciador melódico basado en nodos. Es el más nuevo de la familia, muchas actualizaciones por delante.",
    "color": "#FFD159",
-   "version": "0.4",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/asterismo-v0.4/Asterismo.apk",
-   "cambios": "Grabación de video y audio",
+   "version": "0.4.1",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/asterismo-v0.4.1/Asterismo.apk",
+   "cambios": "Reportes y correo de la beta ahora llegan al desarrollador",
    "pagina": "proyectos/asterismo/index.html",
    "mb": 12,
    "ayuda": "proyectos/asterismo/ayuda-primeros-pasos.html"
