@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anamorfsounds.github.io/AnamorfWeb/sitemap.xml
