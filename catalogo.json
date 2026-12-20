@@ -20,9 +20,9 @@
    "nombre": "Lumen",
    "descripcion": "Un sintetizador experimental que transforma simulaciones y campos visuales en experiencias sonoras. Incluye 12 modos (y creciendo) de generación independientes y una pedalera de efectos para moldear el sonido en tiempo real.",
    "color": "#9E80FF",
-   "version": "1.2.3",
-   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/lumen-v1.2.3/Lumen.apk",
-   "cambios": "Aviso mientras se preparan los sonidos",
+   "version": "1.2.4",
+   "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/lumen-v1.2.4/Lumen.apk",
+   "cambios": "Reportes y correo de la beta ahora llegan al desarrollador",
    "pagina": "proyectos/lumen/index.html",
    "mb": 33,
    "ayuda": "proyectos/lumen/ayuda-primeros-pasos.html"
