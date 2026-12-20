@@ -47,6 +47,14 @@ th{background:#15151d}
 .pronto{display:inline-block;border:1px dashed #44445a;color:#b9b9cc;padding:14px 22px;border-radius:8px;font-size:1.05rem}
 .requisito{margin-left:12px;color:#b9b9cc;font-size:15px;display:inline-block}
 .bloque-descarga{margin:18px 0 8px}
+.so{width:1.5em;height:1.5em;flex:none;vertical-align:middle}
+.plataforma{display:flex;align-items:center;gap:14px;margin:18px 0 0;color:#fff;font-size:1.2rem;font-weight:700;line-height:1.3}
+.plataforma .so{width:48px;height:48px}
+.plataforma small{display:block;color:#b9b9cc;font-size:15px;font-weight:400}
+.aviso-sistema{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid #3a3a4a;background:#13131b;border-radius:8px;padding:14px 16px;margin-bottom:18px}
+.aviso-sistema p{display:flex;align-items:center;gap:12px;margin:0}
+.aviso-sistema .so{width:34px;height:34px}
+.etiquetas .so{width:22px;height:22px;margin-right:7px}
 .enlaces{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 12px}
 .video{display:inline-block;margin:6px 0}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
@@ -81,7 +89,7 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <main>
 <div class="cab"><img class="icono" src="icono.svg" alt=""><div><div class="tipo">Plugin</div><h1>Receiver</h1></div></div>
 <p class="frase">Plugin VST3 que recibe en tu DAW el audio de las apps del ecosistema Anvmorf.</p>
-<div class="bloque-descarga"><a class="descarga" href="https://github.com/anamorfsounds/AnamorfWeb/releases/download/receiver-v0.1.0/AnamorfReceiver-Instalador.exe">Descargar 0.1.0 · 7 MB</a><span class="requisito">Para Windows</span></div><div class="enlaces"><a href="../../ayuda/instalar.html">Cómo instalar</a></div>
+<div class="plataforma"><svg class="so" viewBox="0 0 24 24" fill="#4CC2FF" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg><div>Por ahora, solo para Windows</div></div><div class="bloque-descarga"><a class="descarga" href="https://github.com/anamorfsounds/AnamorfWeb/releases/download/receiver-v0.1.0/AnamorfReceiver-Instalador.exe">Descargar 0.1.0 · 7 MB</a></div><div class="enlaces"><a href="../../ayuda/instalar.html">Cómo instalar</a></div>
 <h2>Qué es</h2>
 <p>Lleva el audio de las apps directo a tu DAW (Ableton Live, Reaper u otro), sin grabar por el aire ni usar una interfaz. Funciona por cable USB o por wifi.</p>
 <ul><li>Compatible con Anamorf Drums, Lumen, Motionsound y LaunchpadSuite.</li><li>Puede recibir partes por separado (por ejemplo, cada lane de Drums en su pista).</li><li>Las apps siguen el tempo de tu proyecto.</li><li>Tiene una salida aparte para grabar sin escuchar doble.</li></ul>
