@@ -89,12 +89,20 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <main>
 <div class="cab"><img class="icono" src="icono.svg" alt=""><div><div class="tipo">Programa de PC</div><h1>SynK - MIDI Bridge</h1></div></div>
 <p class="frase">Puertos MIDI con nombre fijo que unen apps e instrumentos USB, Bluetooth y wifi con tu DAW.</p>
-<div class="plataforma"><svg class="so" viewBox="0 0 24 24" fill="#4CC2FF" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg><div>Por ahora, solo para Windows</div></div><div class="bloque-descarga"><span class="pronto">Pronto</span></div>
+<div class="plataforma"><svg class="so" viewBox="0 0 24 24" fill="#4CC2FF" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg><div>Por ahora, solo para Windows</div></div><div class="bloque-descarga"><a class="descarga" href="https://github.com/anamorfsounds/AnamorfWeb/releases/download/synk-v0.1.0/SynK-Instalador.exe">Descargar 0.1.0 · 82 MB</a></div><div class="enlaces"><a href="../../ayuda/instalar.html">Cómo instalar</a></div>
 <h2>Qué es</h2>
 <p>Programa de Windows para conectar instrumentos y apps con tus programas de música. Antes se llamaba MidiHub.</p>
+<p>Para funcionar por completo en cualquier Windows, descarga también <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>. Es de otro autor y no viene incluido.</p>
 <p><img src="puertos.jpg" alt="Puertos creados en SynK" loading="lazy"></p>
 <ul><li><strong>Puertos MIDI virtuales</strong> con nombres que no cambian, como en loopMIDI.</li><li><strong>Instrumentos USB y Bluetooth</strong>, cada uno con su puerto.</li><li><strong>Apps por WiFi</strong> — las apps Anvmorf y otras con RTP-MIDI, con ida y vuelta.</li><li><strong>Tempo y escala compartidos</strong> entre tus apps y Ableton.</li><li><strong>Rutas y filtros</strong> para mezclar, cambiar canales o transponer.</li><li><strong>No suena: revisar</strong> — sigue el camino de la nota y dice dónde se corta.</li></ul>
-<p>El instalador todavía no está disponible: se publicará cuando SynK funcione con el sistema MIDI definitivo de Windows 11. La primera versión será gratuita; más adelante, algunas funciones para conectar varias apps a la vez podrían pasar a ser de pago.</p>
+<h2>Instalación</h2>
+<ol><li>Si tu Windows es anterior a Windows 11 25H2, instala primero <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>.</li><li>Descarga e instala SynK desde esta página.</li></ol>
+<p>SynK elige el modo solo, según tu PC:</p>
+<table><thead><tr><th></th><th>Modo completo</th><th>Modo clásico</th></tr></thead><tbody><tr><td>Windows</td><td>11 versión 25H2 o posterior</td><td>10, u 11 anterior a 25H2</td></tr><tr><td>Puertos MIDI</td><td>Los crea SynK</td><td>Los creas en <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a> y SynK los usa</td></tr><tr><td>loopMIDI</td><td>Opcional</td><td>Necesario</td></tr></tbody></table>
+<p>En el modo clásico no se pueden renombrar puertos desde SynK ni llegan mensajes SysEx desde los aparatos.</p>
+<p><strong>Versión previa de Microsoft:</strong> el modo completo usa una versión preliminar de Windows MIDI Services (Windows.Devices.Midi2 0.99.107-preview.15), que todavía puede cambiar. Si Microsoft la actualiza o la incluye en Windows, publicaremos aquí una versión nueva de SynK; instálala encima de la anterior.</p>
+<p>El instalador no está firmado: si Windows muestra «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas formas». Se instala solo para tu usuario, sin permisos de administrador. Si algo falla, avísanos.</p>
+<p>Es gratuito. Más adelante, algunas funciones para conectar varias apps a la vez podrían pasar a ser de pago.</p>
 
 <h2>Ayuda</h2><div class="enlaces"><a href="ayuda-primeros-pasos.html">Guía de SynK - MIDI Bridge</a></div>
 <p><a href="../../catalogo.html">← Todos los proyectos</a></p>

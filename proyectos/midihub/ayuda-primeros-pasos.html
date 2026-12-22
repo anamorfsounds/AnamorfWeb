@@ -88,8 +88,17 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
 <main>
 <h1>Guía de SynK - MIDI Bridge</h1>
-<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Empezar</a></li><li><a href="#c2">Conectar</a></li><li><a href="#c3">Con Ableton</a></li><li><a href="#c4">Más</a></li></ul></nav>
-<h2 id="c1">Empezar</h2>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Instalar</a></li><li><a href="#c2">Empezar</a></li><li><a href="#c3">Conectar</a></li><li><a href="#c4">Con Ableton</a></li><li><a href="#c5">Más</a></li></ul></nav>
+<h2 id="c1">Instalar</h2>
+<h3>Instalar SynK</h3>
+<ol><li>Si tu Windows es anterior a Windows 11 25H2, instala primero <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>. Se descarga desde la web de su autor.</li><li>Instala SynK con su instalador y ábrelo.</li></ol>
+<p>Para ver tu versión de Windows: tecla Windows + R, escribe winver y pulsa Enter.</p>
+<h3>Modo clásico, con loopMIDI</h3>
+<p>SynK usa este modo en Windows 10 y en Windows 11 anterior a 25H2. Abajo en la ventana dice &quot;Modo clásico&quot;.</p>
+<ol><li>Abre <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>, escribe un nombre y pulsa el botón +.</li><li>En SynK pulsa &quot;Usar puerto de loopMIDI&quot; y elígelo.</li></ol>
+<p>Si le pones a un puerto el nombre de una app, SynK la conecta sola. Para el tempo con Ableton, crea uno llamado &quot;SynK Tempo&quot;.</p>
+<p>Donde esta guía dice &quot;Nuevo puerto&quot;, en este modo crea el puerto en loopMIDI.</p>
+<h2 id="c2">Empezar</h2>
 <h3>Qué es</h3>
 <p>SynK conecta instrumentos y apps con tus programas de música.</p>
 <p>Como en loopMIDI: pulsa &quot;Nuevo puerto&quot;, ponle nombre y déjalo ahí. Un programa escribe en el puerto y otro lo lee.</p>
@@ -99,7 +108,7 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <p><img loading="lazy" src="puertos.jpg" alt="Ventana principal" loading="lazy"></p>
 <p>La ayuda completa también está dentro del programa, en <strong>Ayuda</strong>.</p>
 <p><img loading="lazy" src="ayuda.jpg" alt="Ayuda" loading="lazy"></p>
-<h2 id="c2">Conectar</h2>
+<h2 id="c3">Conectar</h2>
 <h3>Conectar mis apps por WiFi</h3>
 <ol><li>Pon el celular y el PC en la misma red. No sirve la red de invitados.</li><li>Pulsa &quot;Encender WiFi&quot;.</li><li>Abre la app y enciende su Link.</li><li>Pulsa &quot;Conectar por WiFi&quot; y elige la app. También puedes conectar desde la app.</li></ol>
 <p>SynK crea un puerto con el nombre de la app, con ida y vuelta: lo que Ableton mande a ese puerto llega a la app. La próxima vez se conecta sola.</p>
@@ -117,10 +126,10 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <h3>Conectar por USB</h3>
 <p>Los instrumentos USB aparecen solos. Ableton también puede usarlos directo, sin SynK.</p>
 <p>Si es un celular: conéctalo, abre las opciones USB de Android y elige MIDI.</p>
-<h2 id="c3">Con Ableton</h2>
+<h2 id="c4">Con Ableton</h2>
 <h3>Usarlo en Ableton</h3>
 <ol><li>Abre primero SynK y después Ableton.</li><li>En Settings → Link, Tempo &amp; MIDI, busca la entrada con el nombre del puerto.</li><li>Activa Track para las notas y Remote para las perillas.</li><li>En una pista MIDI con instrumento, elige esa entrada en MIDI From.</li><li>Activa Arm.</li></ol>
-<p>Puerto nuevo: si tienes loopMIDI instalado, SynK avisa a Ableton y aparece solo en unos segundos (verás un momento un puerto &quot;SynK (buscando puertos)&quot;). Sin loopMIDI, guarda y reinicia Ableton.</p>
+<p>Puerto nuevo: Ableton solo busca puertos al abrirse. Guarda y reinicia Ableton.</p>
 <p>Perillas: Ctrl+M, clic en un control de Ableton, mueve la perilla y Ctrl+M otra vez.</p>
 <p>Para que la app vea lo que mueves en Ableton: en la misma lista, en la salida (Output) con el nombre del puerto, activa Remote. SynK le devuelve eso a la app por el mismo puerto.</p>
 <h3>Tempo y escala</h3>
@@ -128,11 +137,10 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <p>Con Ableton va por MIDI Clock, en el puerto &quot;SynK Tempo&quot;. Ableton no puede mandar y seguir a la vez, así que eliges:</p>
 <ul><li>Ableton sigue a las apps: en Ableton, enciende Sync en la entrada &quot;SynK Tempo&quot; y pulsa EXT.</li><li>Las apps siguen a Ableton: enciende Sync en la salida &quot;SynK Tempo&quot;. El tempo se cambia en Ableton y SynK lo reparte, junto con play y stop.</li></ul>
 <p>La escala no llega a Ableton: Ableton no deja cambiarla desde afuera.</p>
-<h2 id="c4">Más</h2>
+<h2 id="c5">Más</h2>
 <h3>Opciones para mis apps</h3>
 <p>Están en Opciones → Mis apps. Sirven para Builder, LaunchpadSuite, Instrumento, Motionsound y AnamorfDrums.</p>
 <p>Tener listos sus puertos: SynK crea sus puertos al arrancar, aunque la app no esté conectada. Reinicias Ableton una vez y nunca más. Si quitas uno, no vuelve.</p>
-<p>Avisar a Ableton de puertos nuevos: usa el driver de loopMIDI para que Ableton vea un puerto nuevo sin reiniciar. Solo funciona si loopMIDI está instalado. No hace falta abrirlo.</p>
 <p>Grabación sincronizada: cada nota viaja con la hora en que la tocaste. SynK entrega todas con el mismo retraso fijo, así varias apps grabadas a la vez quedan alineadas, y las notas que el WiFi juntó vuelven a su ritmo. Más retraso aguanta un WiFi peor, pero se siente al tocar en vivo. Empieza con 30 ms. Solo funciona con las versiones nuevas de las apps.</p>
 <p>En &quot;No suena: revisar&quot;, al elegir una app, ves cuánto tarda su WiFi.</p>
 <h3>Rutas y filtros</h3>
