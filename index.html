@@ -105,7 +105,7 @@ CANALES.forEach(([nom,que],i)=>{
   const botones = i===0 ? `<a class="b main" href="#c1" data-baja="1" ${ini("ver_proyectos")}>${esc(TEXTOS.ver_proyectos)}</a>`
     : i===ULTIMO ? boton("abrir_catalogo", "catalogo.html", " main")
     : boton("ver_proyecto", `proyectos/${f.slug}/index.html`, " main") + boton("ayuda", f.ayuda);
-  const est = f ? `<span class="est${f.sistema ? " con-so" : ""}" ${de}>${f.sistema}${f.sistema ? "<span>·</span>" : ""}<span>${f.estado==="beta" ? "Beta "+esc(f.version) : "Pronto"}</span></span>` : "";
+  const est = f ? `<span class="est${f.sistema ? " con-so" : ""}" ${de}>${f.sistema}${f.sistema ? "<span>·</span>" : ""}<span>${f.estado==="estable" ? "Versión "+esc(f.version) : f.estado==="beta" ? "Beta "+esc(f.version) : "Pronto"}</span></span>` : "";
   s.innerHTML = `<h2 ${f ? de : i ? ini("todos_titulo") : ""}>${esc(nom)}</h2>${texto}${est}<div class="acc">${botones}</div>`;
   main.append(s);
   const p = document.createElement("button"); p.title = nom; p.setAttribute("aria-label",nom);
