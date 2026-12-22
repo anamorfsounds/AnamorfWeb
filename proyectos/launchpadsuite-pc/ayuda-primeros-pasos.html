@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de LaunchpadSuite para PC · Anvmorf</title>
+<meta name="description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:site_name" content="Anvmorf">
+<meta property="og:title" content="Guía de LaunchpadSuite para PC · Anvmorf">
+<meta property="og:description" content="Anvmorf: instrumentos y juguetes sonoros para Android, en beta gratuita.">
+<meta property="og:image" content="https://anamorfsounds.github.io/AnamorfWeb/compartir.png">
+<link rel="icon" href="../../icono.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b0b10}
+body{background:#0b0b10;color:#e6e6ee;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+a{color:var(--acento,#8cb4ff)}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header.sup,footer.pie{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px}
+header.sup{border-bottom:1px solid #22222c}
+header.sup .marca{color:#e6e6ee;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:32px}
+header.sup .marca svg{height:20px;width:auto;display:block}
+header.sup a,footer.pie a{color:#b9b9cc;text-decoration:none;padding:6px 2px}
+header.sup a:hover,footer.pie a:hover{color:#fff;text-decoration:underline}
+footer.pie{border-top:1px solid #22222c;margin-top:48px;color:#8b8b99;font-size:14px}
+main{width:100%;max-width:70ch;margin:0 auto;padding:28px 18px 0;flex:1}
+main.ancho{max-width:1000px}
+h1{font-size:2rem;line-height:1.2;margin-bottom:8px;color:var(--acento,#fff)}
+h2{font-size:1.3rem;margin:32px 0 10px;color:#fff}
+h3{font-size:1.1rem;margin:22px 0 8px;color:#fff}
+.capitulos ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0}
+.capitulos li{margin:0}
+p,ul,ol,table{margin-bottom:14px}
+ul,ol{padding-left:1.4em}
+li{margin-bottom:4px}
+img{max-width:100%;height:auto;border-radius:6px}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid #2a2a36;padding:6px 10px;text-align:left;vertical-align:top;font-size:15px;min-width:7em}
+th{background:#15151d}
+.frase{font-size:1.15rem;color:#c4c4d2;margin-bottom:20px}
+.cab{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.cab img.icono{width:72px;height:72px;flex:none;border-radius:0}
+.cab .tipo{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8b8b99}
+.descarga{display:inline-block;background:var(--acento,#8cb4ff);color:#000;font-weight:700;text-decoration:none;padding:16px 26px;border-radius:8px;font-size:1.1rem;min-height:52px}
+.descarga:hover{filter:brightness(1.15)}
+.pronto{display:inline-block;border:1px dashed #44445a;color:#b9b9cc;padding:14px 22px;border-radius:8px;font-size:1.05rem}
+.requisito{margin-left:12px;color:#b9b9cc;font-size:15px;display:inline-block}
+.bloque-descarga{margin:18px 0 8px}
+.so{width:1.5em;height:1.5em;flex:none;vertical-align:middle}
+.plataforma{display:flex;align-items:center;gap:14px;margin:18px 0 0;color:#fff;font-size:1.2rem;font-weight:700;line-height:1.3}
+.plataforma .so{width:48px;height:48px}
+.plataforma small{display:block;color:#b9b9cc;font-size:15px;font-weight:400}
+.aviso-sistema{display:flex;flex-wrap:wrap;gap:10px 28px;border:1px solid #3a3a4a;background:#13131b;border-radius:8px;padding:14px 16px;margin-bottom:18px}
+.aviso-sistema p{display:flex;align-items:center;gap:12px;margin:0}
+.aviso-sistema .so{width:34px;height:34px}
+.etiquetas .so{width:22px;height:22px;margin-right:7px}
+.enlaces{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 12px}
+.video{display:inline-block;margin:6px 0}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.tarjeta{display:flex;gap:14px;background:#13131b;border:1px solid #24242f;border-top:3px solid var(--acento,#555);border-radius:8px;padding:14px;text-decoration:none;color:#e6e6ee}
+.tarjeta:hover{background:#191924}
+.tarjeta img{width:56px;height:56px;flex:none}
+.tarjeta h3{margin:0 0 4px;font-size:1.1rem}
+.tarjeta p{margin:0 0 6px;font-size:15px;color:#c4c4d2;line-height:1.4}
+.etiquetas{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8b8b99}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filtros input{position:absolute;opacity:0;pointer-events:none}
+.filtros label{border:1px solid #3a3a4a;border-radius:20px;padding:8px 16px;cursor:pointer;color:#c4c4d2;font-size:15px}
+.filtros input:checked+label{background:#e6e6ee;color:#000;border-color:#e6e6ee}
+.filtros input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.indice h2{margin-top:26px}
+.borrador{color:#c9a96b}
+@media (max-width:480px){body{font-size:16px}h1{font-size:1.6rem}.descarga{display:block;text-align:center}.requisito{margin:10px 0 0;display:block}.rejilla{grid-template-columns:1fr}}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.boton{display:inline-block;border:1px solid var(--acento,#8cb4ff);border-radius:8px;padding:12px 22px;text-decoration:none;font-weight:600}
+.boton:hover{background:#191924}
+video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
+.video-enlace{display:inline-block}
+.video-enlace img{display:block;margin-bottom:6px}
+@media (max-width:480px){.oculto-telefono{display:none!important}}
+@media (min-width:481px){.oculto-pc{display:none!important}}
+</style>
+</head>
+<body>
+<header class="sup"><a class="marca" href="../../index.html" aria-label="Anvmorf, ir al inicio"><svg viewBox="20 20 612.00 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M71.24 20.00 L75.71 20.00 L126.95 120.00 L115.27 120.00 L73.48 38.43 L68.02 49.08 L60.30 41.36 Z"/><path d="M56.51 48.75 L64.23 56.47 L31.68 120.00 L20.00 120.00 Z"/><path d="M135.00 20.00 L145.39 20.00 L145.39 120.00 L135.00 120.00 Z"/><path d="M189.61 20.00 L200.00 20.00 L200.00 120.00 L189.61 120.00 Z"/><path d="M135.00 20.00 L146.77 20.00 L200.00 120.00 L188.23 120.00 Z"/><path d="M264.74 120.00 L260.26 120.00 L209.02 20.00 L220.70 20.00 L262.50 101.57 L267.96 90.92 L275.68 98.64 Z"/><path d="M279.47 91.25 L271.75 83.53 L304.30 20.00 L315.98 20.00 Z"/><path d="M325.00 20.00 L335.39 20.00 L335.39 120.00 L325.00 120.00 Z"/><path d="M399.61 20.00 L410.00 20.00 L410.00 120.00 L399.61 120.00 Z"/><path d="M325.00 20.00 L336.68 20.00 L367.50 80.15 L398.32 20.00 L410.00 20.00 L369.74 98.58 L365.26 98.58 Z"/><path d="M425.00 31.00 L425.14 29.28 L425.54 27.60 L426.20 26.01 L427.10 24.53 L428.22 23.22 L429.53 22.10 L431.01 21.20 L432.60 20.54 L434.28 20.14 L436.00 20.00 L479.00 20.00 L480.72 20.14 L482.40 20.54 L483.99 21.20 L485.47 22.10 L486.78 23.22 L487.90 24.53 L488.80 26.01 L489.46 27.60 L489.86 29.28 L490.00 31.00 L490.00 109.00 L489.86 110.72 L489.46 112.40 L488.80 113.99 L487.90 115.47 L486.78 116.78 L485.47 117.90 L483.99 118.80 L482.40 119.46 L480.72 119.86 L479.00 120.00 L436.00 120.00 L434.28 119.86 L432.60 119.46 L431.01 118.80 L429.53 117.90 L428.22 116.78 L427.10 115.47 L426.20 113.99 L425.54 112.40 L425.14 110.72 L425.00 109.00 Z M435.39 33.39 L435.43 32.92 L435.54 32.47 L435.72 32.03 L435.97 31.63 L436.27 31.27 L436.63 30.97 L437.03 30.72 L437.47 30.54 L437.92 30.43 L438.39 30.39 L476.61 30.39 L477.08 30.43 L477.53 30.54 L477.97 30.72 L478.37 30.97 L478.73 31.27 L479.03 31.63 L479.28 32.03 L479.46 32.47 L479.57 32.92 L479.61 33.39 L479.61 106.61 L479.57 107.08 L479.46 107.53 L479.28 107.97 L479.03 108.37 L478.73 108.73 L478.37 109.03 L477.97 109.28 L477.53 109.46 L477.08 109.57 L476.61 109.61 L438.39 109.61 L437.92 109.57 L437.47 109.46 L437.03 109.28 L436.63 109.03 L436.27 108.73 L435.97 108.37 L435.72 107.97 L435.54 107.53 L435.43 107.08 L435.39 106.61 Z"/><path d="M505.00 20.00 L515.39 20.00 L515.39 120.00 L505.00 120.00 Z"/><path d="M505.00 20.00 L554.00 20.00 L555.72 20.14 L557.40 20.54 L558.99 21.20 L560.47 22.10 L561.78 23.22 L562.90 24.53 L563.80 26.01 L564.46 27.60 L564.86 29.28 L565.00 31.00 L565.00 64.39 L564.86 66.11 L564.46 67.79 L563.80 69.39 L562.90 70.86 L561.78 72.17 L560.47 73.29 L558.99 74.19 L557.40 74.85 L555.72 75.26 L554.00 75.39 L505.00 75.39 Z M515.39 30.39 L551.61 30.39 L552.08 30.43 L552.53 30.54 L552.97 30.72 L553.37 30.97 L553.73 31.27 L554.03 31.63 L554.28 32.03 L554.46 32.47 L554.57 32.92 L554.61 33.39 L554.61 62.00 L554.57 62.47 L554.46 62.93 L554.28 63.36 L554.03 63.76 L553.73 64.12 L553.37 64.43 L552.97 64.67 L552.53 64.85 L552.08 64.96 L551.61 65.00 L515.39 65.00 Z"/><path d="M533.80 65.00 L544.87 65.00 L565.00 120.00 L553.93 120.00 Z"/><path d="M580.00 20.00 L590.39 20.00 L590.39 120.00 L580.00 120.00 Z"/><path d="M580.00 20.00 L632.00 20.00 L632.00 30.39 L580.00 30.39 Z"/><path d="M580.00 65.00 L622.64 65.00 L622.64 75.39 L580.00 75.39 Z"/></svg></a>
+<a href="../../index.html">Inicio</a> <a href="../../catalogo.html">Catálogo</a> <a href="../../ayuda/index.html">Ayuda</a></header>
+<main>
+<h1>Guía de LaunchpadSuite para PC</h1>
+<nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Empezar</a></li><li><a href="#c2">Manejo</a></li><li><a href="#c3">Modos para tocar</a></li><li><a href="#c4">Modos que se tocan solos</a></li><li><a href="#c5">Modos para controlar</a></li><li><a href="#c6">Juegos</a></li><li><a href="#c7">Más</a></li></ul></nav>
+<h2 id="c1">Empezar</h2>
+<h3>Qué es</h3>
+<p>Un programa de Windows que convierte tu Launchpad original o S en instrumento, secuenciador, generador de patrones y controlador mapeable. Le habla directo al aparato: las luces las decide el programa, no tu DAW.</p>
+<p>La ventana muestra una copia de la grilla, así ves en pantalla lo mismo que en el Launchpad.</p>
+<p><img loading="lazy" src="modo-instrumento.jpg" alt="La grilla en el modo Instrumento" loading="lazy"></p>
+<h3>Qué necesitas</h3>
+<ul><li>Windows de 64 bits.</li><li>Un Launchpad original (MK1) o un Launchpad S, conectado por USB.</li><li>Para mandar MIDI a tu DAW, un puerto MIDI virtual, por ejemplo loopMIDI.</li></ul>
+<h3>Instalar</h3>
+<ol><li>Descarga el instalador y ábrelo.</li><li>Si Windows muestra «Windows protegió su PC», pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el instalador todavía no tiene una firma de pago.</li><li>Pulsa <strong>Instalar</strong>. No pide permisos de administrador: se instala solo para tu usuario y deja accesos en el menú Inicio y el escritorio.</li></ol>
+<p>Para actualizar, cierra el programa y ejecuta el instalador de la versión nueva encima: tu configuración y tus presets se conservan.</p>
+<p>Para quitarlo, usa <strong>Configuración → Aplicaciones</strong> de Windows.</p>
+<h3>Primer arranque</h3>
+<ol><li>Conecta el Launchpad antes de abrir el programa. Si no lo encuentra, muestra un aviso con el botón <strong>Reintentar</strong>.</li><li>La primera vez pide el puerto MIDI de salida: elige el puerto virtual que vaya a escuchar tu DAW. Se recuerda para las siguientes.</li><li>En tu DAW, usa ese mismo puerto como entrada MIDI.</li></ol>
+<p>Puedes cambiar el puerto cuando quieras con <strong>Cambiar puerto MIDI...</strong></p>
+<h3>Si usas Ableton Live</h3>
+<p>Ableton suele tomar el Launchpad por su cuenta y pelea por las luces. En <strong>Preferencias → Link, Tempo y MIDI</strong>, pon <strong>None</strong> como superficie de control en la fila donde aparezca el Launchpad y apaga <strong>Track</strong>, <strong>Sync</strong> y <strong>Remote</strong> en su entrada y salida.</p>
+<h2 id="c2">Manejo</h2>
+<h3>Botones de arriba</h3>
+<p>Los primeros siete cambian de modo. El octavo cambia de página: hay dos páginas de siete modos.</p>
+<table><thead><tr><th>Botón</th><th>Página 1</th><th>Página 2</th></tr></thead><tbody><tr><td>1</td><td>Instrumento</td><td>Autómatas</td></tr><tr><td>2</td><td>Secuenciador</td><td>Teach</td></tr><tr><td>3</td><td>Arpegiador</td><td>Snake</td></tr><tr><td>4</td><td>Acordes</td><td>Granular</td></tr><tr><td>5</td><td>XY / CC</td><td>Mapper Pro</td></tr><tr><td>6</td><td>Mapper</td><td>Armonizador</td></tr><tr><td>7</td><td>Turtles</td><td>Playbeat</td></tr></tbody></table>
+<p>En la ventana no hace falta pensar en páginas: la lista de la izquierda muestra los catorce modos.</p>
+<p><strong>Favoritos:</strong> mantén medio segundo el botón de un modo para agregarlo o quitarlo. Aparece una página extra con tus favoritos.</p>
+<h3>Botones de la derecha</h3>
+<p>Cambian de función en cada modo. La leyenda junto a la grilla dice qué hace cada uno en el modo activo.</p>
+<h3>Ajustes desde el Launchpad</h3>
+<p>Mantén medio segundo el octavo botón de arriba. Tócalo otra vez para salir.</p>
+<table><thead><tr><th>Fila de la grilla</th><th>Qué cambia</th></tr></thead><tbody><tr><td>1 a 4</td><td>Escala (una por pad)</td></tr><tr><td>5</td><td>Disposición de las notas; pad 7: invertir filas; pad 8: fuerza simulada</td></tr><tr><td>6 y 7</td><td>Canal MIDI del modo actual (1 a 16)</td></tr><tr><td>8</td><td>Tempo, tap, octava y pánico</td></tr></tbody></table>
+<p>Al cambiar tempo, octava o escala, el valor se ve un momento sobre la grilla.</p>
+<h3>Tónica al vuelo</h3>
+<p>Mantén juntos los dos botones de más arriba de la columna derecha: aparece un piano de una octava para elegir la tónica sin salir del modo.</p>
+<h3>Memoria</h3>
+<p>Al cerrar se guarda lo que tenías en cada modo y vuelve al abrir. Nada arranca sonando.</p>
+<h2 id="c3">Modos para tocar</h2>
+<h3>Instrumento</h3>
+<p>Teclado isomórfico: la misma forma de los dedos suena igual en cualquier parte de la grilla. Por defecto, subir una fila sube una cuarta y avanzar una columna sube un semitono; hay además disposiciones de quintas, Wicki-Hayden, Janko, Tonnetz y cromática.</p>
+<p>Rojo intenso es la tónica, rojo tenue el resto de la escala y ámbar lo que está sonando, con todas las copias de esa nota.</p>
+<p><img loading="lazy" src="modo-instrumento.jpg" alt="Modo Instrumento" loading="lazy"></p>
+<h3>Acordes</h3>
+<p>Con una mano eliges el tipo de acorde (bloque central) y con la otra la nota en el piano de las dos filas de abajo. La columna izquierda agrega tensiones y la derecha cambia la inversión. Se puede hacer todo con el acorde sonando.</p>
+<p><img loading="lazy" src="modo-acordes.jpg" alt="Modo Acordes" loading="lazy"></p>
+<p><img loading="lazy" src="panel-acordes.jpg" alt="Panel de Acordes" loading="lazy"></p>
+<h3>Armonizador</h3>
+<p>Cada pad toca un acorde de cuatro voces armonizado desde su nota. Ofrece varios tipos de armonización, tensiones, progresiones, reemplazo de voces y envío de cada voz por su propio canal.</p>
+<p><img loading="lazy" src="modo-armonizador.jpg" alt="Modo Armonizador" loading="lazy"></p>
+<p><img loading="lazy" src="panel-armonizador.jpg" alt="Panel del Armonizador" loading="lazy"></p>
+<h3>Arpegiador</h3>
+<p>Mantén pulsados uno o más pads y el programa toca sus notas en secuencia. Con los botones de la derecha eliges el patrón, el rango de octavas, el tempo, <strong>Latch</strong> para soltar las manos y la sincronía con tu DAW.</p>
+<p><img loading="lazy" src="modo-arpegiador.jpg" alt="Modo Arpegiador" loading="lazy"></p>
+<h2 id="c4">Modos que se tocan solos</h2>
+<h3>Secuenciador</h3>
+<p>Cada columna es un paso y cada fila una nota de la escala. Tiene ocho patrones de 8 o 16 pasos, encadenado, swing, grabación desde Instrumento y cuatro direcciones de recorrido. Mientras suena, el cabezal corre por los botones de arriba.</p>
+<p>Mantén el sexto botón de la derecha para abrir el menú de patrones.</p>
+<p><img loading="lazy" src="modo-secuenciador.jpg" alt="Modo Secuenciador" loading="lazy"></p>
+<p><img loading="lazy" src="panel-secuenciador.jpg" alt="Panel del Secuenciador" loading="lazy"></p>
+<h3>Turtles</h3>
+<p>Toca un pad vacío y nace un bicho que camina solo y toca una nota en cada celda. Rebota en los bordes y contra los demás. Toca un bicho para quitarlo.</p>
+<p><img loading="lazy" src="modo-turtles.jpg" alt="Modo Turtles" loading="lazy"></p>
+<h3>Autómatas</h3>
+<p>Autómatas celulares como secuenciador generativo: cada célula que nace toca su nota (la columna es el grado de la escala y la fila la octava). Trae Conway, HighLife, Brian&#x27;s Brain y la hormiga de Langton.</p>
+<p><img loading="lazy" src="modo-automatas.jpg" alt="Modo Autómatas" loading="lazy"></p>
+<h3>Granular</h3>
+<p>Nubes de notas cortas, semialeatorias, dentro de un rango. Tiene dos formas de moverse, que se eligen en su pestaña. Son notas MIDI, no síntesis de audio.</p>
+<p><img loading="lazy" src="modo-granular.jpg" alt="Modo Granular" loading="lazy"></p>
+<h2 id="c5">Modos para controlar</h2>
+<h3>XY / CC</h3>
+<p>La grilla pasa a ser un pad de control: columna es el eje X y fila el eje Y. En la ventana puedes arrastrar el ratón para mandar valores continuos.</p>
+<p><img loading="lazy" src="modo-xy.jpg" alt="Modo XY / CC" loading="lazy"></p>
+<h3>Mapper</h3>
+<p>Cada pad tiene una nota, un color y una etiqueta, pensado para un Drum Rack. Selecciona pads con el ratón en la grilla de la ventana y haz clic derecho para asignar, repartir notas, agrupar, copiar o pegar. Admite deshacer y presets propios.</p>
+<p><img loading="lazy" src="modo-mapper.jpg" alt="Modo Mapper" loading="lazy"></p>
+<p><img loading="lazy" src="panel-mapper.jpg" alt="Panel del Mapper" loading="lazy"></p>
+<h3>Mapper Pro</h3>
+<p>El mismo editor con más funciones por pad: acordes, CC, Program Change, Pitch Bend y efectos en vivo (arpegiador, hold, sustain, retrigger, transponer, mute y velocidad) que también se pueden poner en los botones de la derecha.</p>
+<p><img loading="lazy" src="modo-mapper-pro.jpg" alt="Modo Mapper Pro" loading="lazy"></p>
+<p><img loading="lazy" src="panel-mapper-pro.jpg" alt="Panel de Mapper Pro" loading="lazy"></p>
+<h3>Playbeat</h3>
+<p>Control del plugin Playbeat 4, de Audiomodern: dispara samples, patrones y remixes, y tiene un banco de controles para asignar con MIDI Learn.</p>
+<p><img loading="lazy" src="modo-playbeat.jpg" alt="Modo Playbeat" loading="lazy"></p>
+<p><img loading="lazy" src="panel-playbeat.jpg" alt="Panel de Playbeat" loading="lazy"></p>
+<h2 id="c6">Juegos</h2>
+<h3>Teach</h3>
+<p>Un «Simón dice» para memorizar dónde está cada nota: se enciende un pad y tienes que tocarlo. Hay tres vidas, el tiempo se acorta en cada ronda y se guarda tu récord.</p>
+<h3>Snake</h3>
+<p>El clásico: cada manzana toca una nota. Toca cualquier pad del lado hacia donde quieres ir. Arranca en pausa.</p>
+<p><img loading="lazy" src="modo-snake.jpg" alt="Modo Snake" loading="lazy"></p>
+<h2 id="c7">Más</h2>
+<h3>Sincronía con tu DAW</h3>
+<p>El Secuenciador, el Arpegiador y Turtles pueden seguir el reloj MIDI. Activa <strong>Sync</strong> de salida en tu DAW hacia un puerto virtual y elígelo con <strong>Cambiar puerto de Clock...</strong> También puede ser al revés: el programa manda el tempo.</p>
+<h3>Canales y presets</h3>
+<p>Cada modo manda por su propio canal MIDI, así pueden sonar varios a la vez. El menú <strong>Presets</strong> guarda tonalidad, canales, mapeos y ajustes de Armonizador y Playbeat.</p>
+<h3>Personalizar</h3>
+<p>Puedes cambiar los colores de cada modo y editar el tema de la ventana con <strong>Editor de tema...</strong></p>
+<h3>Problemas frecuentes</h3>
+<ul><li><strong>No encuentra el Launchpad:</strong> revisa el cable, ciérralo en otros programas y pulsa <strong>Reintentar</strong>.</li><li><strong>Las luces parpadean o cambian solas:</strong> otro programa lo está usando. Revisa los ajustes de Ableton de más arriba.</li><li><strong>No suena nada en el DAW:</strong> el programa no tiene sonido propio. Revisa que el puerto de salida sea el que escucha tu DAW.</li><li><strong>Una nota se queda pegada:</strong> pulsa <strong>Pánico</strong>.</li></ul>
+</main>
+<footer class="pie"><a href="../../ayuda/index.html">Ayuda</a> <a href="../../apoyar.html">Apoyar</a> <a href="../../privacidad.html">Privacidad</a> <a href="mailto:Anamorf.sounds@gmail.com">Anamorf.sounds@gmail.com</a></footer>
+</body>
+</html>
