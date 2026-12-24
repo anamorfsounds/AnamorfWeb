@@ -80,6 +80,19 @@
    "ayuda": "proyectos/launchpadsuite/ayuda-primeros-pasos.html"
   }
  ],
+ "hub": {
+  "id": "hub",
+  "paquete": "com.anamorf.hub",
+  "nombre": "Anamorf Hub",
+  "descripcion": "Gestor central del ecosistema Anvmorf. Instala, organiza y administra tus aplicaciones y librerías de samples desde un solo lugar. Los samples compartidos se almacenan centralizadamente, evitando duplicaciones y ahorrando espacio. Nuevas herramientas y mejoras en desarrollo.",
+  "color": "#6D70C4",
+  "version": "0.2.1",
+  "descarga": "https://github.com/anamorfsounds/AnamorfWeb/releases/download/hub-v0.2.1/AnamorfHub.apk",
+  "cambios": "Corregido: se cerraba en Android 15 | Muestra qué sonidos usa LaunchpadSuite",
+  "pagina": "proyectos/hub/index.html",
+  "mb": 1,
+  "ayuda": "proyectos/hub/ayuda-primeros-pasos.html"
+ },
  "packs": [
   {
    "id": "cuerdas",
