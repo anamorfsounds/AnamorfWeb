@@ -91,14 +91,16 @@ video{display:block;width:100%;border-radius:6px;margin-bottom:14px}
 <nav class="capitulos" aria-label="Contenido"><ul><li><a href="#c1">Instalar</a></li><li><a href="#c2">Empezar</a></li><li><a href="#c3">Conectar</a></li><li><a href="#c4">Con Ableton</a></li><li><a href="#c5">Más</a></li></ul></nav>
 <h2 id="c1">Instalar</h2>
 <h3>Instalar SynK</h3>
-<ol><li>Si tu Windows es anterior a Windows 11 25H2, instala primero <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>. Se descarga desde la web de su autor.</li><li>Instala SynK con su instalador y ábrelo.</li></ol>
+<ol><li>Instala SynK con su instalador y ábrelo.</li><li>Si abajo en la ventana dice &quot;Modo clásico&quot;, elige una de las dos opciones de abajo: el paquete de Microsoft o loopMIDI.</li></ol>
 <p>Para ver tu versión de Windows: tecla Windows + R, escribe winver y pulsa Enter.</p>
+<h3>Modo completo, con el paquete de Microsoft</h3>
+<p>Para que SynK cree los puertos necesitas Windows 11 25H2 o posterior y un paquete de Microsoft que todavía no viene con Windows. Es una versión preliminar.</p>
+<ol><li>Cierra tus programas de música y SynK (clic derecho en su ícono, junto al reloj, y &quot;Salir&quot;).</li><li>Si antes instalaste otra versión de prueba de Windows MIDI Services, desinstálala.</li><li>En la <a href="https://github.com/microsoft/MIDI/releases/tag/inbox-preview-17">página de Microsoft</a> descarga <strong>Windows.MIDI.Services.Transports.1.0.59-preview.17-x64.exe</strong>. Probamos SynK con esa versión.</li><li>Instálalo, reinicia el PC y abre SynK. Ya no debe decir &quot;Modo clásico&quot;.</li></ol>
 <h3>Modo clásico, con loopMIDI</h3>
-<p>SynK usa este modo en Windows 10 y en Windows 11 anterior a 25H2. Abajo en la ventana dice &quot;Modo clásico&quot;.</p>
+<p>SynK usa este modo en Windows 10, y en Windows 11 si no tiene el paquete de Microsoft. Abajo en la ventana dice &quot;Modo clásico&quot;.</p>
 <ol><li>Abre <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a>, escribe un nombre y pulsa el botón +.</li><li>En SynK pulsa &quot;Usar puerto de loopMIDI&quot; y elígelo.</li></ol>
 <p>Si le pones a un puerto el nombre de una app, SynK la conecta sola. Para el tempo con Ableton, crea uno llamado &quot;SynK Tempo&quot;.</p>
 <p>Donde esta guía dice &quot;Nuevo puerto&quot;, en este modo crea el puerto en loopMIDI.</p>
-<p>Si tienes 25H2 o posterior y aun así dice &quot;Modo clásico&quot;, pasa Windows Update, reinicia y abre SynK otra vez. Microsoft va activando su nuevo sistema MIDI de a poco. Mientras tanto, usa loopMIDI.</p>
 <h2 id="c2">Empezar</h2>
 <h3>Qué es</h3>
 <p>SynK conecta instrumentos y apps con tus programas de música.</p>
